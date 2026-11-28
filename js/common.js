@@ -218,7 +218,8 @@ const HERO_ART = {
   velociraptor: { src: "images/hero/velociraptor.webp", w: 1519, h: 996, at: [155, 623, 1150, 754] },
   ankylosaurus: { src: "images/hero/ankylosaurus.webp", w: 1414, h: 676, at: [155, 827, 1150, 550] },
   pachycephalosaurus: { src: "images/hero/pachycephalosaurus.webp", w: 1380, h: 998, at: [155, 545, 1150, 832] },
-  triceratops: { src: "images/hero/triceratops.webp", w: 1439, h: 996, at: [155, 581, 1150, 796] }
+  triceratops: { src: "images/hero/triceratops.webp", w: 1439, h: 996, at: [155, 581, 1150, 796] },
+  argentinosaurus: { src: "images/hero/argentinosaurus.webp", w: 1451, h: 1010, at: [155, 577, 1150, 800] }
 };
 // Each period has a pair of plants (PLANTS, in common.js).
 // Checked against what's been found in (or close to) the rocks each dinosaur comes from, so some have their own pair.

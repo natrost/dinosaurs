@@ -22,7 +22,8 @@ const SIZE_ART = {
   ankylosaurus: { src: "images/side/ankylosaurus.webp", w: 1200, h: 410, span: .96 },
   pachycephalosaurus: { src: "images/side/pachycephalosaurus.webp", w: 1200, h: 571, span: .96 },
   triceratops: { src: "images/side/triceratops.webp", w: 1200, h: 608, span: .96 },
-  tyrannosaurus: { src: "images/side/tyrannosaurus.webp", w: 1200, h: 526, span: .96 }
+  tyrannosaurus: { src: "images/side/tyrannosaurus.webp", w: 1200, h: 526, span: .96 },
+  argentinosaurus: { src: "images/side/argentinosaurus.webp", w: 1200, h: 386, span: .96 }
 };
 function sizeArt(d, color) {
   const art = SIZE_ART[d.id];
