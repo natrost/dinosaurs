@@ -16,7 +16,15 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 
 main { margin: 0 auto; padding: 0 var(--pad); }
 .bleed { width: 100vw; margin-left: calc(50% - 50vw); padding-left: var(--pad); padding-right: var(--pad); }
-.site-footer { background: var(--ink); color: var(--ivory); padding: 34px var(--pad) 44px; font-size: 16px; margin-top: clamp(50px, 7vw, 100px); }
+.site-footer { background: #000; color: var(--ivory); padding: clamp(40px, 5vw, 80px) var(--pad) clamp(36px, 4vw, 60px); margin-top: clamp(50px, 7vw, 100px); }
+.foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-bottom: clamp(26px, 3vw, 44px); border-bottom: 1px solid rgba(255, 255, 255, .22); }
+.foot-logo img { display: block; width: clamp(120px, 11vw, 170px); height: auto; filter: invert(1); }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 6px clamp(18px, 2.2vw, 34px); font: 800 clamp(13px, 1.05vw, 16px)/1 var(--label); text-transform: uppercase; letter-spacing: .02em; }
+.foot-nav a { padding: 8px 0; text-decoration: none; }
+.foot-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.foot-legal { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px clamp(24px, 3vw, 56px); padding-top: clamp(22px, 2.4vw, 36px); font-size: 14px; line-height: 1.5; color: rgba(235, 235, 225, .66); }
+.foot-legal p { margin: 0; }
+.site-footer a:focus-visible { outline-color: var(--ivory); }
 
 .page-top { padding: clamp(24px, 3.2vw, 60px) 0 clamp(26px, 3.4vw, 60px); }
 .page-top h1 { margin-bottom: .16em; }

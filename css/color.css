@@ -1,0 +1,21 @@
+/* The coloring page: a T. rex to color in. */
+/* ── Color a T. rex ── */
+.color { background: var(--amber); padding-top: clamp(50px, 6vw, 110px); padding-bottom: clamp(50px, 6vw, 110px); }
+.color-words { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 30px; }
+.color-words p { margin: 0 0 1em; font-size: clamp(19px, 1.9vw, 34px); }
+.rex { width: min(100%, 1180px); margin: 0 auto; }
+.rex .fig { position: relative; aspect-ratio: 1227 / 661; }
+.rex canvas, .rex img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rex img { pointer-events: none; mix-blend-mode: multiply; }
+.rex canvas { background: var(--ivory); -webkit-mask: url("../images/art/trex-pencil.png") 0 0 / 100% 100%; mask: url("../images/art/trex-pencil.png") 0 0 / 100% 100%; }
+.rex.on canvas { cursor: crosshair; touch-action: none; }
+.crayonbox { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 22px 34px; margin-top: clamp(24px, 3vw, 50px); }
+.crayons { display: flex; align-items: flex-end; gap: 4px; }
+.crayon { border: 0; background: none; padding: 0; cursor: pointer; width: clamp(34px, 2.9vw, 46px); height: clamp(100px, 8.6vw, 136px); transition: transform .2s; }
+.crayon svg { width: 100%; height: 100%; }
+.crayon:hover { transform: translateY(-7px); }
+.crayon[aria-pressed="true"] { transform: translateY(-20px); }
+.tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+.site-footer.is-flush { margin-top: 0; }
+.color h1 { font-size: clamp(38px, 5.4vw, 96px); }

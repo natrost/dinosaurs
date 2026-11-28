@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Dino Field Club</title>
-  <meta name="description" content="Meet 19 dinosaurs and walk through 186 million years of their world.">
+  <meta name="description" content="Meet 19 dinosaurs, travel through 186 million years of their world, and dig up a skeleton.">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="https://use.typekit.net/xng4qie.css">
   <link rel="stylesheet" href="css/style.css">
@@ -20,38 +20,44 @@
   <main>
     <h1 class="unseen">The Dino Field Club</h1>
 
-    <!-- One dinosaur at a time, with a to-scale timeline to choose from -->
-    <div class="cover">
-    <section class="club-hero star" id="star" aria-label="Meet a dinosaur">
-      <p class="club-time"><i></i><b id="star-period"></b><span id="star-when"></span></p>
-      <h2 class="club-name" id="star-name"></h2>
-      <p class="club-say" id="star-say"></p>
-      <div class="club-meaning"><p id="star-meaning"></p><a class="button" id="star-go"></a></div>
-      <div class="club-art" id="star-art" aria-hidden="true"></div>
-    </section>
-    <section class="dial white-bar" id="dial" aria-label="Choose a dinosaur">
-      <button type="button" class="round" id="star-prev" aria-label="Older dinosaur"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 21 26 32 37 43"/></svg></button>
-      <div class="dial-track" id="dial-track">
-        <div class="dial-dots" id="dial-dots"></div>
-        <div class="dial-bands" id="dial-bands" aria-hidden="true"></div>
-        <div class="dial-ends" aria-hidden="true"><span>252 million years ago</span><span>66 million</span></div>
+    <!-- The timeline: drag or swipe sideways through 186 million years -->
+    <section class="tl bleed" id="tl" aria-label="Timeline of the dinosaurs">
+      <div class="tl-info">
+        <p class="tl-when" aria-hidden="true"><b id="tl-ma">252</b><span>million<br>years ago</span></p>
+        <div class="tl-about" aria-live="polite"><p class="tl-period" id="tl-period"></p><p class="tl-blurb" id="tl-blurb"></p></div>
       </div>
-      <button type="button" class="round" id="star-next" aria-label="Newer dinosaur"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 21 38 32 27 43"/></svg></button>
-      <p class="unseen" id="star-live" aria-live="polite"></p>
+      <div class="tl-scroller" id="tl-scroller" tabindex="0" aria-label="Timeline. Scroll sideways, or use the arrow keys.">
+        <div class="tl-track" id="tl-track"></div>
+      </div>
+      <div class="tl-foot">
+        <button type="button" class="round" id="tl-prev" aria-label="Older dinosaur"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 21 26 32 37 43"/></svg></button>
+        <div class="tl-map" id="tl-map" aria-hidden="true"></div>
+        <button type="button" class="round" id="tl-next" aria-label="Newer dinosaur"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 21 38 32 27 43"/></svg></button>
+      </div>
     </section>
-    </div>
 
-    <section class="walk-intro">
-      <p>Now walk through 186 million years. Just keep scrolling.</p>
-      <p class="small"><a href="#explore">Skip the walk</a></p>
-    </section>
-
-    <!-- The long walk: scrolling down moves it sideways -->
-    <section class="walk" id="walk" aria-label="Timeline of the dinosaurs">
-      <div class="walk-view" id="walk-view">
-        <p class="walk-ma" aria-hidden="true"><b id="walk-ma">252</b><span>million years ago</span></p>
-        <div class="walk-track" id="walk-track"></div>
-        <div class="walk-map" id="walk-map"></div>
+    <section class="dig bleed" id="dig" aria-labelledby="dig-title">
+      <div class="dig-site" id="dig-site">
+        <canvas id="dig-bones" aria-hidden="true"></canvas>
+        <canvas id="dig-dirt" aria-hidden="true"></canvas>
+        <canvas id="dig-dust" aria-hidden="true"></canvas>
+        <img class="dig-brush" id="dig-brush" src="images/dig/brush.svg" width="134" height="134" alt="" aria-hidden="true">
+        <div class="dig-words">
+          <p class="dig-kicker">The dig</p>
+          <h2 id="dig-title">Something’s buried here.</h2>
+          <p>Brush away the dirt and find out who it is.</p>
+        </div>
+        <div class="dig-bar">
+          <div class="dig-meter" aria-hidden="true"><i id="dig-fill"></i></div>
+          <p class="dig-status" id="dig-status" aria-live="polite"></p>
+          <button type="button" class="button" id="dig-all">Dust it all off</button>
+        </div>
+        <div class="dig-found" id="dig-found" role="status" hidden><p>You found</p><h3 id="dig-name"></h3><p id="dig-fact"></p><div class="dig-buttons"><a class="button" id="dig-go"></a><button type="button" class="button" id="dig-next">Dig somewhere else</button></div></div>
+      </div>
+      <div class="dig-shelf">
+        <h3>Your finds</h3>
+        <ol class="dig-case" id="dig-case" aria-label="Skeletons you’ve found"></ol>
+        <p class="small">A whole skeleton is a rare find. Real ones are usually jumbled, with lots of bones missing.</p>
       </div>
     </section>
 
@@ -61,48 +67,29 @@
         <a class="card" href="timemachine.html"><div class="art" style="--tint:var(--moss)"><b>152</b></div><div class="card-body"><h3>Time machine</h3><p>Slide to any moment and see who was alive.</p></div></a>
         <a class="card" href="globe.html"><div class="art" style="--tint:var(--amber)"><img src="images/hero/globe-trex.webp" width="225" height="221" alt="" loading="lazy"></div><div class="card-body"><h3>Globe</h3><p>Watch the continents drift, and see who lived near you.</p></div></a>
         <a class="card" href="compare.html"><div class="art" style="--tint:var(--clay)" id="door-compare"></div><div class="card-body"><h3>Compare dinos</h3><p>Put any two side by side.</p></div></a>
+        <a class="card" href="color.html"><div class="art" style="--tint:var(--pink)"><img class="is-pencil" src="images/art/trex-pencil.png" alt="" loading="lazy"></div><div class="card-body"><h3>Color a T. rex</h3><p>Nobody knows what color it was. You pick.</p></div></a>
         <a class="card" href="timemachine.html#all"><div class="art" style="--tint:var(--sky)"><b>19</b></div><div class="card-body"><h3>All the dinosaurs</h3><p>The whole collection, A to Z.</p></div></a>
       </div>
     </section>
-
-    <section class="color bleed">
-      <div class="color-words"><h2>What color was it?</h2><p>Nobody knows. You pick.</p></div>
-      <div class="rex" id="rex"><div class="fig"><canvas id="cv"></canvas><img src="images/art/trex-pencil.png" alt="Tyrannosaurus rex, a pencil drawing you can color in"></div></div>
-      <div class="crayonbox"><div class="crayons" id="crayons"></div><div class="tools"><button type="button" class="button" id="auto">Color it for me</button><button type="button" class="button" id="wipe">Start over</button><button type="button" class="button" id="put">Put the crayon down</button></div></div>
-    </section>
-
-    <section class="dig bleed" id="dig">
-      <div class="dig-words">
-        <h2>Something’s buried here.</h2>
-        <p>Brush away the dirt and find out who it is.</p>
-      </div>
-      <div class="dig-wrap">
-      <div class="dig-site" id="dig-site">
-        <canvas id="dig-bones" aria-hidden="true"></canvas>
-        <canvas id="dig-dirt" aria-hidden="true"></canvas>
-        <canvas id="dig-dust" aria-hidden="true"></canvas>
-        <svg class="dig-brush" id="dig-brush" viewBox="0 0 120 120" aria-hidden="true"><path d="M112 8 62 58" stroke="#000" stroke-width="15" stroke-linecap="round"/><path d="M112 8 62 58" stroke="#e87350" stroke-width="9" stroke-linecap="round"/><path d="M70 66 54 50 43 61 59 77Z" fill="#cfd2cf" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M43 61Q24 70 6 100Q2 112 14 114Q44 106 59 77Z" fill="#f0a62f" stroke="#000" stroke-width="3" stroke-linejoin="round"/><path d="M40 72 18 104M47 76 28 106" stroke="#000" stroke-width="2"/></svg>
-      </div>
-      <div class="dig-found" id="dig-found" role="status" hidden><p>You found</p><h3 id="dig-name"></h3><p id="dig-fact"></p><div class="dig-buttons"><a class="button" id="dig-go"></a><button type="button" class="button" id="dig-next">Dig somewhere else</button></div></div>
-      </div>
-      <div class="dig-bar">
-        <div class="dig-meter" aria-hidden="true"><i id="dig-fill"></i></div>
-        <p class="dig-status" id="dig-status" aria-live="polite"></p>
-        <button type="button" class="button" id="dig-all">Dust it all off</button>
-      </div>
-      <ol class="dig-case" id="dig-case" aria-label="Skeletons you’ve found"></ol>
-      <p class="small">A whole skeleton is a rare find. Real ones are usually jumbled, with lots of bones missing.</p>
-    </section>
   </main>
 
-  <footer class="site-footer">Dates and sizes are scientists' best estimates and change as new fossils are found. <a href="credits.html">Credits</a></footer>
+  <footer class="site-footer">
+    <div class="foot-top">
+      <a class="foot-logo" href="index.html"><img src="images/logo.svg" width="155" height="85" alt="The Dino Field Club home"></a>
+      <nav class="foot-nav" aria-label="More of the site"><a href="index.html">Home</a><a href="timemachine.html">Time machine</a><a href="globe.html">Globe</a><a href="compare.html">Compare dinos</a><a href="index.html#dig">The dig</a><a href="color.html">Color a T. rex</a><a href="credits.html">Credits</a></nav>
+    </div>
+    <div class="foot-legal">
+      <p>Dates and sizes are scientists’ best estimates, and they change as new fossils are found.</p>
+      <p>Free, with no ads and no tracking. We don’t collect any personal information. A few things, like your height and the skeletons you’ve found, are saved only in your own browser. Fonts are provided by Adobe Fonts.</p>
+      <p>© 2026 The Dino Field Club. The dinosaur artwork was made for this site. Photos belong to their owners and are listed on the <a href="credits.html">Credits</a> page.</p>
+    </div>
+  </footer>
 
   <script src="js/data.js"></script>
   <script src="js/silhouettes.js"></script>
   <script src="js/common.js"></script>
   <script src="js/size.js"></script>
   <script src="js/home.js"></script>
-  <script src="js/color-in.js"></script>
   <script src="js/bones.js"></script>
 </body>
 </html>

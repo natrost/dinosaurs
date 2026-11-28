@@ -19,32 +19,24 @@ let now = null, mask = [], total = 1, ready = false, over = false, shown = 0;
 
 // The same random numbers each time, so a dig looks the same if it's redrawn.
 const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-function blob(c, x, y, r, rnd) {
-  c.beginPath();
-  for (let i = 0; i < 9; i++) {
-    const a = i / 9 * 6.283, q = r * (.72 + rnd() * .45);
-    c[i ? "lineTo" : "moveTo"](x + Math.cos(a) * q, y + Math.sin(a) * q * .8);
-  }
-  c.closePath(); c.fill();
+// Soil on top, packed rock underneath: images/dig/dirt.webp and bed.webp, shifted a little for each dig.
+const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+const TEX = Promise.all([load("images/dig/dirt.webp"), load("images/dig/bed.webp")]);
+let dirtImg = null, bedImg = null;
+function cover(c, img, rnd, fallback) {
+  c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
+  if (!img) { c.fillStyle = fallback; c.fillRect(0, 0, W, H); return; }
+  const k = Math.max(W / img.width, H / img.height) * (1 + rnd() * .25), w = img.width * k, h = img.height * k;
+  c.drawImage(img, -rnd() * (w - W), -rnd() * (h - H), w, h);
 }
 function drawRock(rnd) {
-  B.globalAlpha = 1; B.fillStyle = "#54392a"; B.fillRect(0, 0, W, H);
-  for (let i = 0; i < 260; i++) { B.globalAlpha = .1 + rnd() * .16; B.fillStyle = rnd() < .5 ? "#3f2a1e" : "#6d4c38"; blob(B, rnd() * W, rnd() * H, 14 + rnd() * 80, rnd); }
-  for (let i = 0; i < 900; i++) { B.globalAlpha = .25 + rnd() * .3; B.fillStyle = rnd() < .5 ? "#2e1e15" : "#8a6448"; B.fillRect(rnd() * W, rnd() * H, 2 + rnd() * 4, 2 + rnd() * 3); }
-  B.globalAlpha = 1;
+  cover(B, bedImg, rnd, "#54392a");
+  // a little damp and dark around where the skeleton lies
+  const g = B.createRadialGradient(W * .55, H * .56, 0, W * .55, H * .56, W * .6);
+  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(20,10,4,.35)");
+  B.fillStyle = g; B.fillRect(0, 0, W, H);
 }
-function drawDirt(rnd) {
-  D.globalCompositeOperation = "source-over"; D.globalAlpha = 1; D.fillStyle = "#c08f58"; D.fillRect(0, 0, W, H);
-  for (let i = 0; i < 420; i++) { D.globalAlpha = .12 + rnd() * .2; D.fillStyle = ["#a87743", "#d3a66f", "#b5824c", "#dcb684"][Math.floor(rnd() * 4)]; blob(D, rnd() * W, rnd() * H, 16 + rnd() * 90, rnd); }
-  for (let i = 0; i < 5200; i++) { D.globalAlpha = .25 + rnd() * .45; D.fillStyle = rnd() < .5 ? "#8d6135" : "#e3c295"; D.fillRect(rnd() * W, rnd() * H, 1.5 + rnd() * 4, 1.5 + rnd() * 3); }
-  D.globalAlpha = 1;
-  for (let i = 0; i < 70; i++) { // pebbles
-    const x = rnd() * W, y = rnd() * H, r = 6 + rnd() * 17;
-    D.fillStyle = "rgba(70,44,22,.5)"; D.beginPath(); D.ellipse(x + 3, y + 5, r, r * .72, 0, 0, 7); D.fill();
-    D.fillStyle = ["#9b7b5c", "#b39273", "#84674b", "#c4a685"][Math.floor(rnd() * 4)]; D.beginPath(); D.ellipse(x, y, r, r * .74, rnd(), 0, 7); D.fill();
-    D.fillStyle = "rgba(255,240,215,.35)"; D.beginPath(); D.ellipse(x - r * .25, y - r * .28, r * .38, r * .2, 0, 0, 7); D.fill();
-  }
-}
+function drawDirt(rnd) { cover(D, dirtImg, rnd, "#c08f58"); }
 
 function start(id) {
   now = id; ready = false; over = false; shown = 0;
@@ -55,8 +47,8 @@ function start(id) {
   $("dig-status").textContent = "Start brushing";
   img.onload = () => {
     if (now !== id) return;
-    const w = W * (H > W * .8 ? .9 : .86), h = w * img.height / img.width, k = Math.min(1, H * .84 / h), turn = H > W * .8 ? -.5 + rnd() * .16 : (rnd() - .5) * .16;
-    const place = c => { c.translate(c.canvas.width / 2, c.canvas.height / 2); c.scale(c.canvas.width / W, c.canvas.width / W); c.rotate(turn); c.drawImage(img, -w * k / 2, -h * k / 2, w * k, h * k); };
+    const tall = H > W * .8, w = W * (tall ? .9 : .7), h = w * img.height / img.width, k = Math.min(1, H * (tall ? .84 : .62) / h), turn = tall ? -.5 + rnd() * .16 : (rnd() - .5) * .14;
+    const place = c => { c.translate(c.canvas.width * (tall ? .5 : .56), c.canvas.height * (tall ? .55 : .58)); c.scale(c.canvas.width / W, c.canvas.width / W); c.rotate(turn); c.drawImage(img, -w * k / 2, -h * k / 2, w * k, h * k); };
     B.save(); B.shadowColor = "rgba(0,0,0,.7)"; B.shadowBlur = 16; B.shadowOffsetY = 7; place(B); B.restore();
     sm.clearRect(0, 0, SW, SH); sm.save(); place(sm); sm.restore();
     const px = sm.getImageData(0, 0, SW, SH).data;
@@ -119,6 +111,7 @@ function dab(x, y, R) {
   D.globalAlpha = 1;
 }
 let last = null, specks = [], flying = false, due = 0;
+const DUST = ["#d9bb8f", "#c49a68", "#a97c4f", "#e6cfa6", "#8d6440"];
 const spot = e => { const r = dirt.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
 const size = () => W / dirt.getBoundingClientRect().width * Math.max(22, dirt.getBoundingClientRect().width * .034);
 function sweep(x0, y0, x1, y1) {
@@ -127,7 +120,7 @@ function sweep(x0, y0, x1, y1) {
   if (!calm) {
     for (let i = 0; i < Math.min(10, 2 + far / 14) && specks.length < 260; i++) {
       const a = Math.random() * 6.283, v = 1 + Math.random() * 4;
-      specks.push({ x: x1 / 2 + (Math.random() - .5) * R * .8, y: y1 / 2 + (Math.random() - .5) * R * .7, vx: Math.cos(a) * v + (x1 - x0) * .03, vy: Math.sin(a) * v - 1.5, r: 1 + Math.random() * 3.4, t: 1 });
+      specks.push({ x: x1 / 2 + (Math.random() - .5) * R * .8, y: y1 / 2 + (Math.random() - .5) * R * .7, vx: Math.cos(a) * v + (x1 - x0) * .03, vy: Math.sin(a) * v - 1.5, r: .8 + Math.random() * 3, t: 1, c: DUST[Math.floor(Math.random() * DUST.length)] });
     }
     if (!flying) { flying = true; requestAnimationFrame(fly); }
   }
@@ -139,7 +132,7 @@ function fly() {
   specks = specks.filter(s => (s.t -= .03) > 0);
   for (const s of specks) {
     s.x += s.vx; s.y += s.vy; s.vy += .22; s.vx *= .97;
-    P.globalAlpha = s.t * .9; P.fillStyle = "#e0bd8d";
+    P.globalAlpha = s.t * .9; P.fillStyle = s.c;
     P.beginPath(); P.arc(s.x, s.y, s.r, 0, 7); P.fill();
   }
   P.globalAlpha = 1;
@@ -149,7 +142,7 @@ function fly() {
 function moveBrush(e) {
   const r = site.getBoundingClientRect(), b = $("dig-brush"), lean = last && !calm ? Math.sin(performance.now() / 60) * 7 : 0;
   // The tip of the bristles sits under the pointer.
-  b.style.transform = `translate(${e.clientX - r.left - site.clientLeft - b.clientWidth * .1}px, ${e.clientY - r.top - site.clientTop - b.clientHeight * .92}px) rotate(${lean}deg)`;
+  b.style.transform = `translate(${e.clientX - r.left - site.clientLeft - b.clientWidth * .075}px, ${e.clientY - r.top - site.clientTop - b.clientHeight * .94}px) rotate(${lean}deg)`;
 }
 dirt.addEventListener("pointerdown", e => {
   if (over || e.button) return;
@@ -170,5 +163,5 @@ dirt.addEventListener("pointerleave", () => site.classList.remove("is-hover"));
 $("dig-all").addEventListener("click", () => { reveal(); $("dig-go").focus({ preventScroll: true }); });
 $("dig-next").addEventListener("click", () => { next(); $("dig-all").focus({ preventScroll: true }); });
 showCase();
-next();
+TEX.then(([d, b]) => { dirtImg = d; bedImg = b; next(); });
 }
