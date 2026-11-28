@@ -14,7 +14,15 @@ const SIZE_ART = {
   brachiosaurus: { src: "images/side/brachiosaurus.webp", w: 1200, h: 807, span: .96 },
   plateosaurus: { src: "images/side/plateosaurus.webp", w: 1200, h: 545, span: .96 },
   diplodocus: { src: "images/side/diplodocus.webp", w: 1200, h: 240, span: .96 },
-  archaeopteryx: { src: "images/side/archaeopteryx.webp", w: 1200, h: 579, span: .96 }
+  archaeopteryx: { src: "images/side/archaeopteryx.webp", w: 1200, h: 579, span: .96 },
+  iguanodon: { src: "images/side/iguanodon.webp", w: 1200, h: 504, span: .96 },
+  parasaurolophus: { src: "images/side/parasaurolophus.webp", w: 1200, h: 500, span: .96 },
+  spinosaurus: { src: "images/side/spinosaurus.webp", w: 1200, h: 543, span: .96 },
+  velociraptor: { src: "images/side/velociraptor.webp", w: 1200, h: 608, span: .96 },
+  ankylosaurus: { src: "images/side/ankylosaurus.webp", w: 1200, h: 410, span: .96 },
+  pachycephalosaurus: { src: "images/side/pachycephalosaurus.webp", w: 1200, h: 571, span: .96 },
+  triceratops: { src: "images/side/triceratops.webp", w: 1200, h: 608, span: .96 },
+  tyrannosaurus: { src: "images/side/tyrannosaurus.webp", w: 1200, h: 526, span: .96 }
 };
 function sizeArt(d, color) {
   const art = SIZE_ART[d.id];

@@ -201,7 +201,7 @@ const plantsHTML = list => list.map((x, n) => `<div class="club-plant club-plant
 // Finished artwork. A dinosaur that isn't here yet shows its silhouette.
 // w, h: the file's own size. at: left, top, width and height in the design's pixels. print: its own footprint (not shown at the moment).
 const HERO_ART = {
-  tyrannosaurus: { src: "images/hero/trex.webp", w: 1448, h: 1086, at: [81, 325, 1448, 1086], globe: "images/hero/globe-trex.webp", crown: true },
+  tyrannosaurus: { src: "images/hero/trex.webp", w: 1429, h: 1072, at: [90, 339, 1429, 1072], globe: "images/hero/globe-trex.webp", crown: true },
   eoraptor: { src: "images/hero/eoraptor.webp", w: 1079, h: 861, at: [110, 388, 1246, 994], print: "images/hero/print-eoraptor.webp" },
   herrerasaurus: { src: "images/hero/herrerasaurus.webp", w: 1003, h: 991, at: [180, 342, 1050, 1037], print: "images/hero/print-herrerasaurus.webp" },
   coelophysis: { src: "images/hero/coelophysis.webp", w: 1082, h: 1116, at: [230, 306, 1038, 1071], print: "images/hero/print-coelophysis.webp" },
@@ -211,7 +211,14 @@ const HERO_ART = {
   brachiosaurus: { src: "images/hero/brachiosaurus.webp", w: 1035, h: 1226, at: [300, 300, 909, 1077] },
   plateosaurus: { src: "images/hero/plateosaurus.webp", w: 1103, h: 1273, at: [300, 328, 909, 1049] },
   diplodocus: { src: "images/hero/diplodocus.webp", w: 1205, h: 1107, at: [170, 347, 1121, 1030] },
-  archaeopteryx: { src: "images/hero/archaeopteryx.webp", w: 1063, h: 1018, at: [220, 377, 1044, 1000] }
+  archaeopteryx: { src: "images/hero/archaeopteryx.webp", w: 1063, h: 1018, at: [220, 377, 1044, 1000] },
+  iguanodon: { src: "images/hero/iguanodon.webp", w: 1390, h: 1025, at: [155, 529, 1150, 848] },
+  parasaurolophus: { src: "images/hero/parasaurolophus.webp", w: 1488, h: 1042, at: [155, 572, 1150, 805] },
+  spinosaurus: { src: "images/hero/spinosaurus.webp", w: 1500, h: 960, at: [155, 641, 1150, 736] },
+  velociraptor: { src: "images/hero/velociraptor.webp", w: 1519, h: 996, at: [155, 623, 1150, 754] },
+  ankylosaurus: { src: "images/hero/ankylosaurus.webp", w: 1414, h: 676, at: [155, 827, 1150, 550] },
+  pachycephalosaurus: { src: "images/hero/pachycephalosaurus.webp", w: 1380, h: 998, at: [155, 545, 1150, 832] },
+  triceratops: { src: "images/hero/triceratops.webp", w: 1439, h: 996, at: [155, 581, 1150, 796] }
 };
 // Each period has a pair of plants (PLANTS, in common.js).
 // Checked against what's been found in (or close to) the rocks each dinosaur comes from, so some have their own pair.
