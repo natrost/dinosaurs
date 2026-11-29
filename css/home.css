@@ -76,6 +76,8 @@
 .tl-flora-layer { position: absolute; left: 0; bottom: 0; top: 0; width: 1px; will-change: transform; }
 .tl-plant { position: absolute; bottom: -3%; aspect-ratio: 640 / 1250; translate: -50% 0; scale: var(--flip) 1; rotate: var(--tilt); transform-origin: 50% 100%; background: currentColor; opacity: var(--o); -webkit-mask: center bottom / contain no-repeat; mask: center bottom / contain no-repeat; }
 .tl-plant.is-palm { aspect-ratio: 900 / 1200; }
+.tl-painted { position: absolute; bottom: -1.5%; width: auto; max-width: none; translate: -50% 0; opacity: .88; filter: saturate(.78) brightness(.94); user-select: none; }
+.tl.is-dark .tl-painted { opacity: 0; }
 .tl-plant.is-cycad { -webkit-mask-image: url("../images/hero/plant-cycad.svg"); mask-image: url("../images/hero/plant-cycad.svg"); }
 .tl-plant.is-horsetail { -webkit-mask-image: url("../images/hero/plant-horsetail.svg"); mask-image: url("../images/hero/plant-horsetail.svg"); }
 .tl-plant.is-ginkgo { -webkit-mask-image: url("../images/hero/plant-ginkgo.svg"); mask-image: url("../images/hero/plant-ginkgo.svg"); }
@@ -89,7 +91,8 @@
 .tl-life { position: absolute; top: calc(50% - 9px - var(--lane) * 7px); height: 4px; border-radius: 4px; background: currentColor; opacity: .22; transition: opacity .3s, height .3s, top .3s; }
 .tl-life.is-on { opacity: 1; height: 5px; }
 .tl .tl-item .card { transition: transform .35s cubic-bezier(.2, 1.3, .4, 1), box-shadow .35s, opacity .35s, filter .35s; }
-.tl-item.is-off .card { opacity: .5; filter: saturate(.25); }
+.tl-item.is-off .card { background: color-mix(in srgb, var(--paper, #fdfdfd) 82%, var(--bg)); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 10px 26px -10px rgba(0, 0, 0, .2); }
+.tl-item.is-off .card > * { opacity: .45; filter: saturate(.2); transition: opacity .35s, filter .35s; }
 .tl-item.is-off .tl-dot { background: transparent; box-shadow: none; }
 .tl-moment { position: absolute; top: 50%; width: 0; height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .tl-moment i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; rotate: 45deg; border: 2.5px solid currentColor; background: var(--ivory); }

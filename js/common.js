@@ -194,7 +194,9 @@ function renderTimeline(el, dinos, opts = {}) {
 // ── Plants ───────────────────────────────────────────────────
 // For each period: one hangs in from the top right, one grows at the bottom left.
 const PLANTS = { triassic: ["cycad", "horsetail"], jurassic: ["ginkgo", "fern"], cretaceous: ["palm", "flower"] };
-const plantsHTML = list => list.map((x, n) => `<div class="club-plant club-plant-${n + 1} is-${x}"></div>`).join("");
+// Each kind is drawn with the closest painted plant (images/flora). The kind still sets where it sits and how it leans.
+const PAINTED_PLANT = { seedfern: "dicroidium", horsetail: "horsetail", cycad: "williamsonia", fern: "tree-fern", ginkgo: "araucaria", conifer: "araucaria", palm: "araucaria", flower: "magnolia" };
+const plantsHTML = list => list.map((x, n) => `<img class="club-plant club-plant-${n + 1} is-${x} is-painted" src="images/flora/${PAINTED_PLANT[x]}.webp" alt="" decoding="async">`).join("");
 
 // ── Dinosaur art ─────────────────────────────────────────────
 // The big picture at the top of a dinosaur page. The homepage uses it too.

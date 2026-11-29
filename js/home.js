@@ -61,6 +61,17 @@ function fitZoom(H, V) {
 const FLORA = [["seedfern", 252, 200, 1], ["horsetail", 252, 66, .8], ["fern", 252, 66, 1.1], ["cycad", 245, 66, 1], ["ginkgo", 230, 66, .7],
   ["conifer", 225, 66, 1.1], ["flower", 128, 66, 0], ["palm", 85, 66, 1]];
 const rand = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+// The painted plants in the near layer: [file, from, to, how common, height range as a share of the timeline]
+const PAINTED = [["pleuromeia", 252, 238, 1.4, [.26, .36]], ["dicroidium", 250, 201, 1.3, [.32, .44]], ["voltzia", 252, 201, 1, [.4, .54]],
+  ["horsetail", 252, 66, .7, [.3, .42]], ["tree-fern", 240, 66, .8, [.44, .58]], ["araucaria", 205, 66, 1.1, [.5, .66]],
+  ["williamsonia", 201, 90, 1.1, [.34, .46]], ["archaefructus", 130, 118, 2.5, [.22, .3]], ["water-lily", 125, 66, .45, [.18, .24]],
+  ["magnolia", 105, 66, 0, [.42, .56]]];
+function paintedAt(ma, r) {
+  const alive = PAINTED.filter(([, a, b]) => ma <= a && ma >= b).map(p => [p, p[0] === "magnolia" ? .5 + 1.6 * (105 - ma) / 39 : p[3]]);
+  let pick = r() * alive.reduce((s, [, w]) => s + w, 0);
+  for (const [p, w] of alive) if ((pick -= w) <= 0) return p;
+  return alive[0][0];
+}
 function plantAt(ma, r) {
   const alive = FLORA.filter(([, a, b]) => ma <= a && ma >= b).map(([k, a, b, w]) => [k, k === "flower" ? .4 + 2 * (128 - ma) / 62 : w]);
   let pick = r() * alive.reduce((s, [, w]) => s + w, 0);
@@ -167,13 +178,19 @@ function build() {
 }
 
 // ── Plants, in two layers that move slower than the line ─────
-const flora = $("tl-flora"), LAYERS = [{ f: .32, gap: [120, 220], h: [.18, .3], o: .07 }, { f: .62, gap: [170, 320], h: [.28, .46], o: .11 }];
+const flora = $("tl-flora"), LAYERS = [{ f: .32, gap: [120, 220], h: [.18, .3], o: .07 }, { f: .62, gap: [190, 340], painted: true }];
 function buildFlora(V) {
   const H = sec.clientHeight;
   flora.innerHTML = LAYERS.map((Lr, k) => {
     const r = rand(7 + k * 101); let html = "";
     for (let x = Lr.f * lead - 60; x < Lr.f * x66 + 80; x += Lr.gap[0] + r() * (Lr.gap[1] - Lr.gap[0])) {
-      const ma = clamp(maOf(x / Lr.f), LAST, FIRST), kind = plantAt(ma, r), h = H * (Lr.h[0] + r() * (Lr.h[1] - Lr.h[0]));
+      const ma = clamp(maOf(x / Lr.f), LAST, FIRST);
+      if (Lr.painted) {
+        const [file, , , , hr] = paintedAt(ma, r), h = H * .76 * (hr[0] + r() * (hr[1] - hr[0]));
+        html += `<img class="tl-painted" src="images/flora/${file}.webp" alt="" loading="lazy" decoding="async" draggable="false" style="left:${x.toFixed(0)}px;height:${h.toFixed(0)}px">`;
+        continue;
+      }
+      const kind = plantAt(ma, r), h = H * (Lr.h[0] + r() * (Lr.h[1] - Lr.h[0]));
       html += `<i class="tl-plant is-${kind}" style="left:${x.toFixed(0)}px;height:${h.toFixed(0)}px;--flip:${r() < .5 ? -1 : 1};--tilt:${((r() - .5) * 8).toFixed(1)}deg"></i>`;
     }
     return `<div class="tl-flora-layer" style="--o:${Lr.o}">${html}</div>`;
