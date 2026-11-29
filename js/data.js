@@ -164,3 +164,27 @@ const DINOS = [
     fact: "T. rex lived closer in time to us than to Stegosaurus!"
   }
 ];
+
+// ── The homepage timeline ────────────────────────────────────
+// Things that happened between the dinosaurs. ma: millions of years ago (approximate).
+const MOMENTS = [
+  { ma: 228, name: "First pterosaurs", text: "Flying reptiles take to the air. They’re cousins of the dinosaurs, not dinosaurs." },
+  { ma: 225, name: "First mammals", text: "Tiny, furry and about the size of a shrew. Most came out at night." },
+  { ma: 201.4, name: "Mass extinction", text: "Huge volcanic eruptions changed the climate. Many rivals died out, and dinosaurs took over." },
+  { ma: 180, name: "Pangaea splits", text: "The supercontinent breaks apart, and the Atlantic Ocean begins to open." },
+  { ma: 150, name: "First birds", text: "Feathered dinosaurs take flight. Birds are the dinosaurs still alive today." },
+  { ma: 130, name: "First flowers", text: "Flowering plants appear. Before this, there were no flowers anywhere." },
+  { ma: 100, name: "First bees", text: "Bees appear with the new flowers. The oldest one we know of was trapped in amber." },
+  { ma: 70, name: "First grasses", text: "Grass appears. Scientists found it in fossilized dinosaur dung." }
+];
+
+// Earth's average surface temperature, °C, roughly (after Scotese and others, 2021). Today it's about 15 °C.
+const CLIMATE = [[252, 32], [248, 30], [240, 26], [232, 27], [225, 25], [215, 24], [205, 24], [201, 26], [195, 22], [183, 26], [175, 22], [165, 21], [155, 22], [145, 21], [137, 19], [125, 22], [115, 21], [105, 24], [94, 28], [85, 25], [75, 22], [66, 21]];
+
+// The finer divisions of each period (International Chronostratigraphic Chart). [name, start, end] in millions of years ago.
+const EPOCHS = [["Early Triassic", 251.9, 247.2], ["Middle Triassic", 247.2, 237], ["Late Triassic", 237, 201.4],
+  ["Early Jurassic", 201.4, 174.7], ["Middle Jurassic", 174.7, 161.5], ["Late Jurassic", 161.5, 145],
+  ["Early Cretaceous", 145, 100.5], ["Late Cretaceous", 100.5, 66]];
+const STAGES = [["Induan", 251.9, 251.2], ["Olenekian", 251.2, 247.2], ["Anisian", 247.2, 242], ["Ladinian", 242, 237], ["Carnian", 237, 227], ["Norian", 227, 208.5], ["Rhaetian", 208.5, 201.4],
+  ["Hettangian", 201.4, 199.5], ["Sinemurian", 199.5, 192.9], ["Pliensbachian", 192.9, 184.2], ["Toarcian", 184.2, 174.7], ["Aalenian", 174.7, 170.9], ["Bajocian", 170.9, 168.2], ["Bathonian", 168.2, 165.3], ["Callovian", 165.3, 161.5], ["Oxfordian", 161.5, 154.8], ["Kimmeridgian", 154.8, 149.2], ["Tithonian", 149.2, 145],
+  ["Berriasian", 145, 139.8], ["Valanginian", 139.8, 132.6], ["Hauterivian", 132.6, 125.8], ["Barremian", 125.8, 121.4], ["Aptian", 121.4, 113.2], ["Albian", 113.2, 100.5], ["Cenomanian", 100.5, 93.9], ["Turonian", 93.9, 89.8], ["Coniacian", 89.8, 86.3], ["Santonian", 86.3, 83.6], ["Campanian", 83.6, 72.1], ["Maastrichtian", 72.1, 66]];

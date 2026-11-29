@@ -39,6 +39,12 @@ document.getElementById("page").innerHTML = `
       <a href="https://doi.org/10.1016/j.earscirev.2020.103477">Merdith and others (2021)</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). We simplified the coastlines and blended between 5-million-year steps.
       Today’s country borders are from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain); dashed lines are disputed or not agreed.</p>
   </section>
+  <section class="panel" id="timeline">
+    <h2>Timeline</h2>
+    <p>Earth’s average temperature is a rough guide, after <a href="https://doi.org/10.1016/j.earscirev.2021.103503">Scotese and others (2021)</a>.
+      The names and dates of the smaller divisions of time are from the <a href="https://stratigraphy.org/chart">International Chronostratigraphic Chart</a>.
+      The moving continents use the same plate model as the globe.</p>
+  </section>
   <section class="panel">
     <h2>Type, artwork and sound</h2>
     <p>Set in Bookmania, Gotham and Bulletin Typewriter, from <a href="https://fonts.adobe.com/">Adobe Fonts</a>, with <a href="https://fonts.google.com/specimen/Archivo">Archivo</a> as a backup (SIL Open Font License). The big T. rex picture, and the Eoraptor, Herrerasaurus, Coelophysis, Plateosaurus, Dilophosaurus, Stegosaurus, Allosaurus, Brachiosaurus, Diplodocus and Archaeopteryx artwork, were made for this site. Names are spoken by <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, an open computer voice (Apache 2.0).</p>

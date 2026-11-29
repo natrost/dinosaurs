@@ -25,13 +25,20 @@
       <div class="tl-info">
         <p class="tl-when" aria-hidden="true"><b id="tl-ma">252</b><span>million<br>years ago</span></p>
         <div class="tl-about" aria-live="polite"><p class="tl-period" id="tl-period"></p><p class="tl-blurb" id="tl-blurb"></p></div>
+        <p class="tl-temp" title="Earth’s average surface temperature, roughly. Today it’s about 15 °C (59 °F)."><span>Earth’s average</span><b id="tl-temp">32 °C</b><small id="tl-temp-f">90 °F · today 59 °F</small></p>
       </div>
-      <div class="tl-scroller" id="tl-scroller" tabindex="0" aria-label="Timeline. Scroll sideways, or use the arrow keys.">
+      <canvas class="tl-earth" id="tl-earth" width="300" height="300" aria-hidden="true"></canvas>
+      <div class="tl-flora" id="tl-flora" aria-hidden="true"></div>
+      <div class="tl-scroller" id="tl-scroller" tabindex="0" aria-label="Timeline. Scroll sideways or use the arrow keys. Plus and minus zoom.">
         <div class="tl-track" id="tl-track"></div>
       </div>
       <div class="tl-foot">
         <button type="button" class="round" id="tl-prev" aria-label="Older dinosaur"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 21 26 32 37 43"/></svg></button>
         <div class="tl-map" id="tl-map" aria-hidden="true"></div>
+        <div class="tl-zoom" role="group" aria-label="Zoom the timeline">
+          <button type="button" class="round" id="tl-out" aria-label="Zoom out"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 32h20"/></svg></button>
+          <button type="button" class="round" id="tl-in" aria-label="Zoom in"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 32h20M32 22v20"/></svg></button>
+        </div>
         <button type="button" class="round" id="tl-next" aria-label="Newer dinosaur"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 21 38 32 27 43"/></svg></button>
       </div>
     </section>
