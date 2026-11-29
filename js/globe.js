@@ -50,7 +50,7 @@ function drawPin() {
       ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 34); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
       ctx.beginPath(); ctx.arc(x, y - 38, 10, 0, 7); ctx.fillStyle = css("--pink"); ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
       ctx.font = `400 22px ${css("--type")}`; ctx.fillStyle = INK; ctx.textAlign = x > cx ? "right" : "left";
-      ctx.fillText("you", x + (x > cx ? -16 : 16), y - 34);
+      ctx.fillText(pin.label, x + (x > cx ? -16 : 16), y - 34);
     }
   }
 }
@@ -106,16 +106,16 @@ function stop() { playing = false; $("play").textContent = "Play"; tween = null;
 // ── Your place ───────────────────────────────────────────────
 const miles = (a, b) => Math.acos(Math.max(-1, Math.min(1, dot(a, b)))) * MILES;
 const sayMiles = m => m < 20 ? "under 20 miles" : `about ${(m < 200 ? Math.round(m / 10) * 10 : Math.round(m / 50) * 50).toLocaleString("en-US")} miles`;
-function setPin(lat, lng, name) {
+function setPin(lat, lng, name, label = "you") {
   const piece = pieceAt(lat, lng, 120);
   if (!piece) {
     pin = null; dirty = true;
-    $("near").innerHTML = name === "the middle of Hawaii"
+    $("near").innerHTML = /Hawaii$/.test(name)
       ? `<p class="near-head"><strong>Hawaii</strong> wasn’t there yet. Its islands are volcanoes that rose from the sea long after the last T. rex.</p>`
       : "<p>That’s open ocean. Try some land.</p>";
     return;
   }
-  pin = { v: vec(lat, lng), plate: piece.plate, oldest: piece.oldest, name };
+  pin = { v: vec(lat, lng), plate: piece.plate, oldest: piece.oldest, name, label };
   const ranked = CAST.map(o => ({ o, m: Math.min(...o.sites.map(s => miles(s.v, pin.v))) })).sort((a, b) => a.m - b.m);
   const then = piece.oldest >= 68 ? latLng(turn(plateTurn(piece.plate, 68), pin.v)) : null;
   const top = ranked[0];
@@ -152,7 +152,7 @@ hooks = {
         const v = turn(undo(plateTurn(p.plate, ma)), hit), [lat, lng] = latLng(v);
         if (inside(p, lat, lng)) { today = [lat, lng]; break; }
       }
-      $("place").value = "";
+      $("place").value = ""; $("city-pick").hidden = true;
       today ? setPin(today[0], today[1], "") : ($("near").innerHTML = "<p>That’s open ocean. Try some land.</p>");
   },
   tick(dt) {
@@ -187,14 +187,26 @@ document.addEventListener("click", e => {
 });
 $("place").innerHTML = `<option value="">Choose a place</option>` + Object.entries(PLACES).map(([g, list]) =>
   `<optgroup label="${g}">${list.map(([n]) => `<option>${n}</option>`).join("")}</optgroup>`).join("");
+// Choosing a state also offers its cities, so the distances can start from a real town instead of the state's middle.
 function choosePlace(name) {
   const hit = Object.values(PLACES).flat().find(p => p[0] === name);
+  const cities = STATE_CITIES[name];
+  $("city-pick").hidden = !cities;
+  if (cities) $("city").innerHTML = `<option value="">Anywhere in ${name}</option>` + cities.map(([n]) => `<option>${n}</option>`).join("");
   if (!hit) return;
   const state = PLACES["US states"].includes(hit);
-  setPin(hit[1], hit[2], state ? `the middle of ${name}` : name);
+  setPin(hit[1], hit[2], state ? `the middle of ${name}` : name, name);
+  if (pin) faceTo(placeNow(pin.v, pin.plate));
+}
+function chooseCity(city) {
+  const state = $("place").value;
+  if (!city) return choosePlace(state);
+  const [n, lat, lng] = STATE_CITIES[state].find(c => c[0] === city);
+  setPin(lat, lng, `${n}, ${state}`, n);
   if (pin) faceTo(placeNow(pin.v, pin.plate));
 }
 $("place").addEventListener("change", e => choosePlace(e.target.value));
+$("city").addEventListener("change", e => chooseCity(e.target.value));
 
 // ── Go ───────────────────────────────────────────────────────
 ma = 67;

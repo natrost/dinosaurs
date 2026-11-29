@@ -38,7 +38,10 @@
     <section class="panel">
       <h2>Who lived near you?</h2>
       <p>Choose a place, or tap any land on the globe to drop a pin.</p>
-      <div class="picker side-a" style="--side:var(--pink);max-width:420px"><label for="place">Your place</label><select id="place"></select></div>
+      <div class="place-pickers">
+        <div class="picker side-a" style="--side:var(--pink)"><label for="place">Your place</label><select id="place"></select></div>
+        <div class="picker side-a" id="city-pick" style="--side:var(--pink)" hidden><label for="city">City</label><select id="city"></select></div>
+      </div>
       <div id="near" aria-live="polite"></div>
     </section>
 
