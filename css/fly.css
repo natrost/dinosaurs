@@ -1,0 +1,90 @@
+/* ── Fly through time ──
+   The top of the homepage. Scrolling moves you forward from 252 to 66 million years ago:
+   dinosaurs come out of the distance and pass you, the ground counts the years, and the asteroid ends it. */
+.fly.bleed { padding: 0; position: relative; }
+.fly-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; --tint: var(--clay); --horizon: 42%;
+  background: linear-gradient(to bottom, var(--ivory) 0%, color-mix(in srgb, var(--ivory) 72%, var(--tint)) var(--horizon), color-mix(in srgb, var(--sand) 70%, var(--tint)) var(--horizon), var(--sand) 100%); }
+.fly-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.fly-world { position: absolute; inset: 0; z-index: 1; isolation: isolate; }
+
+.fly-item, .fly-plant, .fly-moment { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; will-change: transform, opacity; display: none; }
+.fly-item img, .fly-plant img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 100%; }
+.fly-plant img { filter: saturate(.78) brightness(.94); }
+.fly-item.is-left img { transform: scaleX(-1); }
+
+.fly-card { position: absolute; bottom: calc(100% + 14px); width: 340px; color: var(--ink); text-decoration: none; }
+.fly-item.is-left .fly-card { left: 0; }
+.fly-item.is-right .fly-card { right: 0; text-align: right; }
+.fly-card .when { font: 900 12px/1.2 var(--label); text-transform: uppercase; letter-spacing: .05em; }
+.fly-card .when i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); border: 2px solid var(--ink); margin-right: 6px; vertical-align: -1px; font-style: normal; }
+.fly-card h2 { margin: 6px 0 8px; font: 400 44px/1 var(--display); }
+.fly-card p { margin: 0 0 10px; font: 400 16px/1.35 var(--type); }
+.fly-card .go { font: 900 13px/1 var(--label); text-transform: uppercase; border-bottom: 3px solid var(--c); padding-bottom: 3px; }
+.fly-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
+
+.fly-moment { width: 360px; text-align: center; transform-origin: 50% 0; }
+.fly-moment b { display: block; font: 900 13px/1.2 var(--label); text-transform: uppercase; letter-spacing: .06em; }
+.fly-moment strong { display: block; margin: 4px 0 6px; font: 400 34px/1.05 var(--display); }
+.fly-moment span { font: 400 15px/1.35 var(--type); }
+
+.fly-flash { position: absolute; inset: 0; z-index: 2; background: #fff8e4; opacity: 0; pointer-events: none; }
+
+.fly-year { position: absolute; z-index: 3; left: 50%; bottom: 3.5svh; transform: translateX(-50%); text-align: center; pointer-events: none; }
+.fly-year .num { font: 400 clamp(54px, 7vw, 104px)/.9 var(--display); font-variant-numeric: tabular-nums; }
+.fly-year .unit { margin-top: 6px; font: 900 13px/1.2 var(--label); text-transform: uppercase; letter-spacing: .06em; }
+.fly-year .per { color: var(--ink); background: var(--tint); display: inline-block; padding: 3px 8px; margin-top: 8px; border: 2px solid var(--ink); border-radius: 99px; font: 900 12px/1.2 var(--label); text-transform: uppercase; }
+
+/* The rail on the left: real time, three periods, and each dinosaur's own lifespan beside it. */
+.fly-rail { position: absolute; z-index: 3; left: var(--edge); top: 12svh; bottom: 14svh; width: 120px; }
+.fly-rail .seg { position: absolute; left: 0; width: 10px; border: 2px solid var(--ink); }
+.fly-rail .seg:first-child { border-radius: 99px 99px 0 0; }
+.fly-rail .seg:nth-child(3) { border-radius: 0 0 99px 99px; }
+.fly-rail .seg span { position: absolute; left: var(--labels); opacity: .5; top: 50%; transform: translateY(-50%); font: 900 11px/1 var(--label); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.fly-rail .life { position: absolute; width: 7px; min-height: 7px; padding: 0; border: 0; border-radius: 99px; cursor: pointer; background: color-mix(in srgb, var(--ink) 16%, transparent); }
+.fly-rail .life::after { content: ""; position: absolute; inset: -3px -2px; }
+.fly-rail .life i { position: absolute; left: 0; right: 0; top: 0; height: var(--f, 0%); border-radius: 99px; background: var(--ink); }
+.fly-rail .life.is-alive { width: 9px; margin-left: -1px; background: color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 0 0 1.5px var(--ink); }
+.fly-rail .life.is-alive i { background: var(--c); }
+.fly-rail .life b { display: none; position: absolute; left: calc(var(--labels) - var(--x)); top: 50%; transform: translateY(-50%); font: 900 12px/1 var(--label); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; text-align: left; color: var(--ink); }
+.fly-rail .life b small { display: block; margin-top: 3px; font: 400 11px/1 var(--type); text-transform: none; letter-spacing: 0; }
+.fly-rail .life.is-here b { display: block; }
+.fly-rail .now { position: absolute; left: -5px; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: var(--ivory); border: 3px solid var(--ink); }
+.fly-rail .now::after { content: ""; position: absolute; left: 14px; top: 6px; width: calc(var(--labels) - 18px); height: 2px; background: var(--ink); }
+
+.fly-start, .fly-end { position: absolute; z-index: 4; left: 50%; top: 12svh; width: min(580px, 86vw); transform: translateX(-50%); text-align: center; pointer-events: none; transition: opacity .4s; }
+.fly-start h2, .fly-end h2 { margin: 0 0 12px; font: 400 clamp(38px, 5vw, 72px)/1 var(--display); }
+.fly-start p, .fly-end p { margin: 0; font: 400 17px/1.4 var(--type); }
+.fly-start .hint { margin-top: 18px; font: 900 13px/1 var(--label); text-transform: uppercase; letter-spacing: .06em; }
+.fly-end { opacity: 0; top: 28svh; }
+.fly-start a, .fly-end a { pointer-events: auto; font: 900 13px/1 var(--label); text-transform: uppercase; display: inline-block; margin-top: 18px; border-bottom: 3px solid var(--ink); color: var(--ink); text-decoration: none; padding-bottom: 3px; }
+.fly-start .skip { margin-left: 18px; opacity: .6; border-bottom-width: 2px; }
+
+.fly-tune { position: absolute; z-index: 6; right: 12px; bottom: 12px; font: 400 12px/1.4 var(--label); background: var(--ivory); border: 2px solid var(--ink); padding: 8px 10px; }
+.fly-tune label { display: block; }
+
+/* Phones: dinosaurs walk up the middle and their words sit above them. */
+@media (max-width: 700px) {
+  .fly-card { width: min(290px, 72vw); left: 50% !important; right: auto !important; bottom: calc(100% + 10px); transform: translateX(-50%); text-align: center !important; }
+  .fly-card h2 { font-size: 34px; }
+  .fly-card p { font-size: 14px; }
+  .fly-year { bottom: auto; top: 14px; }
+  .fly-year .num { font-size: 40px; }
+  .fly-year .unit { margin-top: 2px; font-size: 11px; }
+  .fly-year .per { margin-top: 4px; }
+  .fly-start { top: 22svh; }
+  .fly-start p { font-size: 15px; }
+  .fly-rail { left: 12px; width: 12px; }
+  .fly-rail .seg span, .fly-rail .life b { display: none !important; }
+  .fly-rail .life { width: 4px; }
+  .fly-rail .life.is-alive { width: 5px; }
+  .fly-tune { display: none; }
+}
+
+/* People who ask for less motion get the dinosaurs as a plain list, oldest first. */
+.fly-list { display: none; padding: clamp(32px, 5vw, 72px) var(--edge); }
+.fly-list h2 { margin: 0 0 24px; font: 400 clamp(34px, 4vw, 56px)/1 var(--display); }
+@media (prefers-reduced-motion: reduce) {
+  .fly-stage { display: none; }
+  .fly { height: auto !important; }
+  .fly-list { display: block; }
+}

@@ -41,10 +41,9 @@ document.getElementById("page").innerHTML = `
     <p>ZIP code centers are from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">US Census Bureau 2024 Gazetteer</a> (public domain). The lookup happens in your browser.</p>
   </section>
   <section class="panel" id="timeline">
-    <h2>Timeline</h2>
-    <p>Earth’s average temperature is a rough guide, after <a href="https://doi.org/10.1016/j.earscirev.2021.103503">Scotese and others (2021)</a>.
-      The names and dates of the smaller divisions of time are from the <a href="https://stratigraphy.org/chart">International Chronostratigraphic Chart</a>.
-      The moving continents use the same plate model as the globe.</p>
+    <h2>Fly through time</h2>
+    <p>The dates of the periods are from the <a href="https://stratigraphy.org/chart">International Chronostratigraphic Chart</a>.
+      On the homepage, distance stands for time, but long gaps are shortened so the flight doesn’t drag. The plants are painted from fossils of the times they grew in.</p>
   </section>
   <section class="panel">
     <h2>Type, artwork and sound</h2>

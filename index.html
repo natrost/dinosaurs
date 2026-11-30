@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/fly.css">
 </head>
 <body class="club home">
   <header class="club-header">
@@ -20,26 +21,35 @@
   <main>
     <h1 class="unseen">The Dino Field Club</h1>
 
-    <!-- The timeline: drag or swipe sideways through 186 million years -->
-    <section class="tl bleed" id="tl" aria-label="Timeline of the dinosaurs">
-      <div class="tl-info">
-        <p class="tl-when" aria-hidden="true"><b id="tl-ma">252</b><span>million<br>years ago</span></p>
-        <div class="tl-about" aria-live="polite"><p class="tl-period" id="tl-period"></p><p class="tl-blurb" id="tl-blurb"></p></div>
-        <p class="tl-temp" title="Earth’s average surface temperature, roughly. Today it’s about 15 °C (59 °F)."><span>Earth’s average</span><b id="tl-temp">32 °C</b><small id="tl-temp-f">90 °F · today 59 °F</small></p>
-      </div>
-      <canvas class="tl-earth" id="tl-earth" width="300" height="300" aria-hidden="true"></canvas>
-      <div class="tl-flora" id="tl-flora" aria-hidden="true"></div>
-      <div class="tl-scroller" id="tl-scroller" tabindex="0" aria-label="Timeline. Scroll sideways or use the arrow keys. Plus and minus zoom.">
-        <div class="tl-track" id="tl-track"></div>
-      </div>
-      <div class="tl-foot">
-        <button type="button" class="round" id="tl-prev" aria-label="Older dinosaur"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 21 26 32 37 43"/></svg></button>
-        <div class="tl-map" id="tl-map" aria-hidden="true"></div>
-        <div class="tl-zoom" role="group" aria-label="Zoom the timeline">
-          <button type="button" class="round" id="tl-out" aria-label="Zoom out"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 32h20"/></svg></button>
-          <button type="button" class="round" id="tl-in" aria-label="Zoom in"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 32h20M32 22v20"/></svg></button>
+    <!-- Fly through time: scroll forward from 252 to 66 million years ago -->
+    <section class="fly bleed" id="fly" aria-labelledby="fly-title">
+      <div class="fly-stage" id="fly-stage">
+        <canvas id="fly-ground" aria-hidden="true"></canvas>
+        <canvas id="fly-meteor" aria-hidden="true"></canvas>
+        <div class="fly-world" id="fly-world"></div>
+        <div class="fly-flash" id="fly-flash"></div>
+        <div class="fly-rail" id="fly-rail" aria-hidden="true"></div>
+        <div class="fly-year" aria-hidden="true"><div class="num" id="fly-year">252</div><div class="unit">million years ago</div><div class="per" id="fly-per">Triassic</div></div>
+        <div class="fly-start" id="fly-start">
+          <h2 id="fly-title">Fly through time</h2>
+          <p>252 million years ago, the first dinosaurs hadn’t appeared yet. Keep scrolling to fly forward and meet them as they arrive.</p>
+          <p class="hint">Scroll ↓ <a class="skip" href="#dig">Skip to the dig</a></p>
         </div>
-        <button type="button" class="round" id="tl-next" aria-label="Newer dinosaur"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 21 38 32 27 43"/></svg></button>
+        <div class="fly-end" id="fly-end">
+          <h2>66 million years ago</h2>
+          <p>An asteroid about 6 miles wide hit Earth. About three-quarters of all kinds of animals were wiped out, including every dinosaur except the birds. Birds are the dinosaurs still with us today.</p>
+          <a href="#dig">Keep going: dig up a skeleton ↓</a>
+        </div>
+        <form class="fly-tune" id="fly-tune" hidden>
+          <label><input type="checkbox" id="fly-t-blur" checked> Depth blur</label>
+          <label><input type="checkbox" id="fly-t-plants" checked> Plants</label>
+          <label><input type="checkbox" id="fly-t-settle" checked> Settle on each dinosaur</label>
+          <label>Speed <input type="range" id="fly-t-speed" min="0.3" max="1" step="0.05" value="0.55"></label>
+        </form>
+      </div>
+      <div class="fly-list">
+        <h2>The dinosaurs, oldest first</h2>
+        <div class="grid" id="fly-list-grid"></div>
       </div>
     </section>
 
@@ -96,6 +106,7 @@
   <script src="js/silhouettes.js"></script>
   <script src="js/common.js"></script>
   <script src="js/size.js"></script>
+  <script src="js/fly.js"></script>
   <script src="js/home.js"></script>
   <script src="js/bones.js"></script>
 </body>
