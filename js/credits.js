@@ -38,6 +38,7 @@ document.getElementById("page").innerHTML = `
     <p>Ancient positions are from the <a href="https://gws.gplates.org/">GPlates Web Service</a>, using the plate model of
       <a href="https://doi.org/10.1016/j.earscirev.2020.103477">Merdith and others (2021)</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). We simplified the coastlines and blended between 5-million-year steps.
       Today’s country borders are from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain); dashed lines are disputed or not agreed.</p>
+    <p>ZIP code centers are from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">US Census Bureau 2024 Gazetteer</a> (public domain). The lookup happens in your browser.</p>
   </section>
   <section class="panel" id="timeline">
     <h2>Timeline</h2>

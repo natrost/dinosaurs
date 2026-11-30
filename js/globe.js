@@ -152,7 +152,7 @@ hooks = {
         const v = turn(undo(plateTurn(p.plate, ma)), hit), [lat, lng] = latLng(v);
         if (inside(p, lat, lng)) { today = [lat, lng]; break; }
       }
-      $("place").value = ""; $("city-pick").hidden = true;
+      $("place").value = ""; $("city-pick").hidden = true; $("zip").value = "";
       today ? setPin(today[0], today[1], "") : ($("near").innerHTML = "<p>That’s open ocean. Try some land.</p>");
   },
   tick(dt) {
@@ -205,8 +205,40 @@ function chooseCity(city) {
   setPin(lat, lng, `${n}, ${state}`, n);
   if (pin) faceTo(placeNow(pin.v, pin.plate));
 }
-$("place").addEventListener("change", e => choosePlace(e.target.value));
+$("place").addEventListener("change", e => { $("zip").value = ""; choosePlace(e.target.value); });
 $("city").addEventListener("change", e => chooseCity(e.target.value));
+
+// A ZIP code finds its middle from a list on this site, so it never leaves the device. The list only loads once someone starts typing.
+let zips = null;
+const loadZips = () => zips || (zips = fetch("data/zips.txt").then(r => r.text()).then(t => {
+  const map = new Map(); let z = 0, a = 0, b = 0;
+  for (const line of t.split("\n")) {
+    if (!line || line[0] === "#") continue;
+    const [dz, da, db] = line.split(",").map(Number);
+    z += dz; a += da; b += db; map.set(z, [a / 100, b / 100]);
+  }
+  return map;
+}).catch(() => (zips = null)));
+async function chooseZip(text) {
+  if (!/^\d{5}$/.test(text)) return;
+  const map = await loadZips();
+  if (text !== $("zip").value) return;
+  if (!map) { $("near").innerHTML = "<p>The ZIP code list didn’t load. Check your connection and try again.</p>"; return; }
+  const n = Number(text);
+  let hit = map.get(n);
+  if (!hit) {
+    // Some ZIP codes are only for post office boxes. Use the closest ZIP code that starts the same way.
+    for (let d = 1; d <= 20 && !hit; d++) for (const m of [n - d, n + d]) if (!hit && Math.floor(m / 100) === Math.floor(n / 100) && map.has(m)) hit = map.get(m);
+  }
+  if (!hit) { $("near").innerHTML = `<p class="near-head">We don’t know the ZIP code <strong>${text}</strong>. Check the numbers, or choose a place instead.</p>`; return; }
+  $("place").value = ""; $("city-pick").hidden = true;
+  // Hawaii’s ZIP codes start with 967 and 968; its islands get their own note.
+  setPin(hit[0], hit[1], /^96[78]/.test(text) ? `ZIP ${text}, Hawaii` : `ZIP ${text}`, text);
+  if (pin) faceTo(placeNow(pin.v, pin.plate));
+}
+$("zip").addEventListener("focus", loadZips);
+$("zip").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 5); chooseZip(e.target.value); });
+$("zip-form").addEventListener("submit", e => { e.preventDefault(); chooseZip($("zip").value); });
 
 // ── Go ───────────────────────────────────────────────────────
 ma = 67;

@@ -41,7 +41,9 @@
       <div class="place-pickers">
         <div class="picker side-a" style="--side:var(--pink)"><label for="place">Your place</label><select id="place"></select></div>
         <div class="picker side-a" id="city-pick" style="--side:var(--pink)" hidden><label for="city">City</label><select id="city"></select></div>
+        <form class="picker side-a zip-pick" id="zip-form" style="--side:var(--pink)"><label for="zip">Or a US ZIP code</label><input id="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="00000" autocomplete="off" aria-describedby="zip-note"></form>
       </div>
+      <p class="zip-note" id="zip-note">Your ZIP code stays on this device: the site looks it up without sending it anywhere.</p>
       <div id="near" aria-live="polite"></div>
     </section>
 
