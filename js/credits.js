@@ -41,9 +41,9 @@ document.getElementById("page").innerHTML = `
     <p>ZIP code centers are from the <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">US Census Bureau 2024 Gazetteer</a> (public domain). The lookup happens in your browser.</p>
   </section>
   <section class="panel" id="timeline">
-    <h2>Fly through time</h2>
+    <h2>Time machine</h2>
     <p>The dates of the periods are from the <a href="https://stratigraphy.org/chart">International Chronostratigraphic Chart</a>.
-      On the homepage, distance stands for time, but long gaps are shortened so the flight doesn’t drag. The plants are painted from fossils of the times they grew in.</p>
+      In the time machine, distance stands for time, but long gaps are shortened so the flight doesn’t drag. The plants are painted from fossils of the times they grew in.</p>
   </section>
   <section class="panel">
     <h2>Type, artwork and sound</h2>

@@ -15,14 +15,14 @@
 <body class="club home">
   <header class="club-header">
     <b class="club-logo"><img src="images/logo.svg" width="155" height="85" alt="The Dino Field Club"></b>
-    <nav class="club-nav"><a href="index.html">Home</a><a href="timemachine.html">Time machine</a><a href="globe.html">Globe</a><a href="compare.html">Compare dinos</a></nav>
+    <nav class="club-nav"><a href="index.html">Home</a><a href="timemachine.html">Time machine</a><a href="dinos.html">All dinos</a><a href="globe.html">Globe</a><a href="compare.html">Compare dinos</a></nav>
   </header>
 
   <main>
     <h1 class="unseen">The Dino Field Club</h1>
 
-    <!-- Fly through time: scroll forward from 252 to 66 million years ago -->
-    <section class="fly bleed" id="fly" aria-labelledby="fly-title">
+    <!-- A still scene from the Time machine, leading to it -->
+    <section class="fly bleed" id="fly" data-teaser aria-labelledby="fly-title">
       <div class="fly-stage" id="fly-stage">
         <canvas id="fly-ground" aria-hidden="true"></canvas>
         <canvas id="fly-meteor" aria-hidden="true"></canvas>
@@ -32,25 +32,13 @@
         <div class="fly-year" aria-hidden="true"><div class="num" id="fly-year">252</div><div class="unit">million years ago</div><div class="per" id="fly-per">Triassic</div></div>
         <div class="fly-start" id="fly-start">
           <h2 id="fly-title">Fly through time</h2>
-          <p>252 million years ago, the first dinosaurs hadn’t appeared yet. Keep scrolling to fly forward and meet them as they arrive.</p>
-          <p class="hint">Scroll ↓ <a class="skip" href="#dig">Skip to the dig</a></p>
+          <p>186 million years of dinosaurs, from the very first to the asteroid. Meet all 19 as they come out of the distance.</p>
+          <a class="button" href="timemachine.html">Start the time machine →</a>
         </div>
-        <div class="fly-end" id="fly-end">
-          <h2>66 million years ago</h2>
-          <p>An asteroid about 6 miles wide hit Earth. About three-quarters of all kinds of animals were wiped out, including every dinosaur except the birds. Birds are the dinosaurs still with us today.</p>
-          <a href="#dig">Keep going: dig up a skeleton ↓</a>
-        </div>
-        <form class="fly-tune" id="fly-tune" hidden>
-          <label><input type="checkbox" id="fly-t-blur" checked> Depth blur</label>
-          <label><input type="checkbox" id="fly-t-plants" checked> Plants</label>
-          <label><input type="checkbox" id="fly-t-settle" checked> Settle on each dinosaur</label>
-          <label>Speed <input type="range" id="fly-t-speed" min="0.3" max="1" step="0.05" value="0.55"></label>
-        </form>
+        <div class="fly-end" id="fly-end" hidden></div>
+        <form class="fly-tune" id="fly-tune" hidden></form>
       </div>
-      <div class="fly-list">
-        <h2>The dinosaurs, oldest first</h2>
-        <div class="grid" id="fly-list-grid"></div>
-      </div>
+      <div class="fly-list" hidden><div id="fly-list-grid"></div></div>
     </section>
 
     <section class="dig bleed" id="dig" aria-labelledby="dig-title">
@@ -81,11 +69,11 @@
     <section class="explore" id="explore">
       <h2>Keep exploring</h2>
       <div class="grid doors">
-        <a class="card" href="timemachine.html"><div class="art" style="--tint:var(--moss)"><b>152</b></div><div class="card-body"><h3>Time machine</h3><p>Slide to any moment and see who was alive.</p></div></a>
+        <a class="card" href="timemachine.html"><div class="art" style="--tint:var(--moss)"><b>152</b></div><div class="card-body"><h3>Time machine</h3><p>Fly through 186 million years and meet them as they arrive.</p></div></a>
         <a class="card" href="globe.html"><div class="art" style="--tint:var(--amber)"><img src="images/hero/globe-trex.webp" width="225" height="221" alt="" loading="lazy"></div><div class="card-body"><h3>Globe</h3><p>Watch the continents drift, and see who lived near you.</p></div></a>
         <a class="card" href="compare.html"><div class="art" style="--tint:var(--clay)" id="door-compare"></div><div class="card-body"><h3>Compare dinos</h3><p>Put any two side by side.</p></div></a>
         <a class="card" href="color.html"><div class="art" style="--tint:var(--pink)"><img class="is-pencil" src="images/art/trex-pencil.png" alt="" loading="lazy"></div><div class="card-body"><h3>Color a T. rex</h3><p>Nobody knows what color it was. You pick.</p></div></a>
-        <a class="card" href="timemachine.html#all"><div class="art" style="--tint:var(--sky)"><b>19</b></div><div class="card-body"><h3>All the dinosaurs</h3><p>The whole collection, A to Z.</p></div></a>
+        <a class="card" href="dinos.html"><div class="art" style="--tint:var(--sky)"><b>19</b></div><div class="card-body"><h3>All the dinosaurs</h3><p>The whole collection. Sort by when they lived or what they ate.</p></div></a>
       </div>
     </section>
   </main>
@@ -93,7 +81,7 @@
   <footer class="site-footer">
     <div class="foot-top">
       <a class="foot-logo" href="index.html"><img src="images/logo.svg" width="155" height="85" alt="The Dino Field Club home"></a>
-      <nav class="foot-nav" aria-label="More of the site"><a href="index.html">Home</a><a href="timemachine.html">Time machine</a><a href="globe.html">Globe</a><a href="compare.html">Compare dinos</a><a href="index.html#dig">The dig</a><a href="color.html">Color a T. rex</a><a href="credits.html">Credits</a></nav>
+      <nav class="foot-nav" aria-label="More of the site"><a href="index.html">Home</a><a href="timemachine.html">Time machine</a><a href="dinos.html">All dinos</a><a href="globe.html">Globe</a><a href="compare.html">Compare dinos</a><a href="index.html#dig">The dig</a><a href="color.html">Color a T. rex</a><a href="credits.html">Credits</a></nav>
     </div>
     <div class="foot-legal">
       <p>Dates and sizes are scientists’ best estimates, and they change as new fossils are found.</p>

@@ -8,59 +8,53 @@
   <link rel="stylesheet" href="https://use.typekit.net/xng4qie.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/fly.css">
 </head>
-<body class="club">
+<body class="club fly-page">
   <header class="club-header">
     <a class="club-logo" href="index.html"><img src="images/logo.svg" width="155" height="85" alt="The Dino Field Club"></a>
-    <nav class="club-nav"><a href="index.html">Home</a><a href="timemachine.html">Time machine</a><a href="globe.html">Globe</a><a href="compare.html">Compare dinos</a></nav>
+    <nav class="club-nav"><a href="index.html">Home</a><a href="timemachine.html">Time machine</a><a href="dinos.html">All dinos</a><a href="globe.html">Globe</a><a href="compare.html">Compare dinos</a></nav>
   </header>
 
   <main>
-    <section class="club-hero tm-hero machine">
-      <p class="club-time"><i></i><b id="period-chip"></b></p>
-      <h1 class="club-name">Time machine</h1>
-      <p class="club-say">Slide through time to see who was alive, and who never met.</p>
-      <div class="club-art" aria-hidden="true">
-        <div class="club-circle"></div>
-        <div class="club-word"><div id="period-word"></div></div>
+    <!-- The time machine: scroll forward from 252 to 66 million years ago -->
+    <section class="fly bleed" id="fly" aria-labelledby="fly-title">
+      <div class="fly-stage" id="fly-stage">
+        <canvas id="fly-ground" aria-hidden="true"></canvas>
+        <canvas id="fly-meteor" aria-hidden="true"></canvas>
+        <div class="fly-world" id="fly-world"></div>
+        <div class="fly-flash" id="fly-flash"></div>
+        <div class="fly-rail" id="fly-rail" aria-hidden="true"></div>
+        <div class="fly-year" aria-hidden="true"><div class="num" id="fly-year">252</div><div class="unit">million years ago</div><div class="per" id="fly-per">Triassic</div></div>
+        <div class="fly-start" id="fly-start">
+          <h1 id="fly-title">Time machine</h1>
+          <p>Fly from 252 to 66 million years ago. The first dinosaurs haven’t appeared yet: keep scrolling to fly forward and meet them as they arrive.</p>
+          <p class="hint">Scroll ↓ <a class="skip" href="dinos.html">See them all at once</a></p>
+        </div>
+        <div class="fly-end" id="fly-end">
+          <h2>66 million years ago</h2>
+          <p>An asteroid about 6 miles wide hit Earth. About three-quarters of all kinds of animals were wiped out, including every dinosaur except the birds. Birds are the dinosaurs still with us today.</p>
+          <a href="dinos.html">See all the dinosaurs</a> <a href="index.html#dig">Dig up a skeleton</a>
+        </div>
+        <form class="fly-tune" id="fly-tune" hidden>
+          <label><input type="checkbox" id="fly-t-blur" checked> Depth blur</label>
+          <label><input type="checkbox" id="fly-t-plants" checked> Plants</label>
+          <label><input type="checkbox" id="fly-t-settle" checked> Settle on each dinosaur</label>
+          <label>Speed <input type="range" id="fly-t-speed" min="0.3" max="1" step="0.05" value="0.55"></label>
+        </form>
       </div>
-      <p class="tm-now"><span id="ma">152</span><span>million years ago</span></p>
-    </section>
-
-    <section class="tm-bar machine" aria-label="Time controls">
-      <input id="slider" class="slider" type="range" min="0" max="186" step="1" value="100"
-             aria-label="Move through time">
-      <div class="slider-ends"><span>Older</span><span>Newer</span></div>
-      <div class="jump">
-        <span class="label">Jump to</span>
-        <button data-ma="230">Triassic</button>
-        <button data-ma="152">Jurassic</button>
-        <button data-ma="67">Cretaceous</button>
+      <div class="fly-list">
+        <h2>The dinosaurs, oldest first</h2>
+        <div class="grid" id="fly-list-grid"></div>
       </div>
     </section>
 
-    <section class="tm-alive">
-      <p id="period-blurb" class="blurb"></p>
-      <h2 class="label" id="alive-title"></h2>
-      <div id="alive" class="grid"></div>
-    </section>
-
-    <section class="panel wide" aria-labelledby="tl-title">
-      <h2 id="tl-title">When did they live?</h2>
-      <p class="muted">Each bar shows when a dinosaur lived. Bars that line up lived at the same time. Click one to learn more.</p>
-      <div id="timeline" class="timeline"></div>
-    </section>
-
-    <section class="panel" aria-labelledby="all-title">
-      <h2 id="all-title">Meet the dinosaurs</h2>
-      <div id="all" class="grid"></div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="foot-top">
       <a class="foot-logo" href="index.html"><img src="images/logo.svg" width="155" height="85" alt="The Dino Field Club home"></a>
-      <nav class="foot-nav" aria-label="More of the site"><a href="index.html">Home</a><a href="timemachine.html">Time machine</a><a href="globe.html">Globe</a><a href="compare.html">Compare dinos</a><a href="index.html#dig">The dig</a><a href="color.html">Color a T. rex</a><a href="credits.html">Credits</a></nav>
+      <nav class="foot-nav" aria-label="More of the site"><a href="index.html">Home</a><a href="timemachine.html">Time machine</a><a href="dinos.html">All dinos</a><a href="globe.html">Globe</a><a href="compare.html">Compare dinos</a><a href="index.html#dig">The dig</a><a href="color.html">Color a T. rex</a><a href="credits.html">Credits</a></nav>
     </div>
     <div class="foot-legal">
       <p>Dates and sizes are scientists’ best estimates, and they change as new fossils are found.</p>
@@ -72,6 +66,6 @@
   <script src="js/data.js"></script>
   <script src="js/silhouettes.js"></script>
   <script src="js/common.js"></script>
-  <script src="js/timemachine.js"></script>
+  <script src="js/fly.js"></script>
 </body>
 </html>

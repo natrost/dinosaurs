@@ -92,7 +92,8 @@ a.club-fact:hover p { text-decoration: underline; text-decoration-thickness: 2px
 @media (max-width: 760px) {
   .club { --u: calc(100vw / 1240); --edge: 20px; }
   .club-header { min-height: 0; padding: 14px 0 12px; align-items: center; }
-  .club-nav { gap: 0 16px; max-width: 220px; font-size: 13px; }
+  .club-nav { gap: 0 16px; max-width: 240px; font-size: 13px; }
+  .club-nav a[href="index.html"] { display: none; } /* the logo already goes home */
   .club-hero { --y0: 296; height: auto; padding-top: 22px; }
   .club-say button { width: 34px; height: 34px; }
   .club-art { position: relative; inset: auto; height: calc(var(--u) * 1110); margin-top: 16px; }

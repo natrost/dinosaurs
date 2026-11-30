@@ -9,13 +9,15 @@
   const ARTSIZE = q.get("art") === "side" ? () => [1200, 524] : id => [HERO_ART[id].w, HERO_ART[id].h];
   if (q.has("tune")) $("tune").hidden = false;
   const section = document.getElementById("fly");
+  // On the homepage the flight is a single still scene that leads to the Time machine page.
+  const teaser = section.hasAttribute("data-teaser");
 
   const mid = d => (d.start + d.end) / 2;
   const dinos = DINOS.slice().sort((a, b) => mid(b) - mid(a));
 
   // The calm list, for people who turn motion off.
   $("list-grid").innerHTML = dinos.map(d => dinoCard(d, `<p class="small">${d.start}–${d.end} million years ago</p>`)).join("");
-  if (calm) return;
+  if (calm && !teaser) return;
 
   // ── Where everything sits along the path ──────────────────
   // Depth is measured in "steps" of the camera's focal length (P). Gaps in time become stretches of empty flight,
@@ -52,7 +54,7 @@
     // Bigger animals are drawn bigger, but squeezed, so Eoraptor is still visible next to Argentinosaurus.
     it.size = Math.min(1.3, Math.max(0.42, Math.pow(it.d.lengthM / 12, 0.42)));
     // Tabbing to a card flies you to it.
-    it.card.addEventListener("focus", () => scrollTo({ top: scrollFor(it.z - FOCUS), behavior: "instant" }));
+    it.card.addEventListener("focus", () => teaser || scrollTo({ top: scrollFor(it.z - FOCUS), behavior: "instant" }));
   }
   const moments = MOMENTS.map(m => {
     const el = document.createElement("div");
@@ -96,14 +98,15 @@
     }
   }
   $("rail").innerHTML = PERIODS.map(p => `<div class="seg" style="top:${railPos(Math.min(252, p.start))}%;height:${railPos(p.end) - railPos(Math.min(252, p.start))}%;background:${p.color}"><span>${p.name}</span></div>`).join("")
-    + items.map(it => `<button class="life" tabindex="-1" style="--x:${18 + it.lane * 11}px;left:var(--x);top:${railPos(it.d.start)}%;height:${railPos(it.d.end) - railPos(it.d.start)}%;--c:${periodOf(it.d).color}" data-z="${it.z}" title="${it.d.name}"><i></i><b>${it.d.name}<small>about ${+(it.d.start - it.d.end).toFixed(1)} million years</small></b></button>`).join("")
+    + items.map(it => `<button class="life" tabindex="-1" style="--x:${18 + it.lane * 11}px;left:var(--x);top:${railPos(it.d.start)}%;height:${railPos(it.d.end) - railPos(it.d.start)}%;--c:${periodOf(it.d).color}" data-z="${it.z}" data-id="${it.d.id}" title="${it.d.name}"><i></i><b>${it.d.name}<small>about ${+(it.d.start - it.d.end).toFixed(1)} million years</small></b></button>`).join("")
     + `<div class="now" id="fly-now"></div>`;
   $("rail").style.setProperty("--labels", `${18 + lanes.length * 11 + 10}px`);
-  $("rail").addEventListener("click", e => { const b = e.target.closest(".life"); if (b) { jumpTo = Math.round(scrollFor(Number(b.dataset.z) - FOCUS)); scrollTo({ top: jumpTo, behavior: "smooth" }); } });
+  $("rail").addEventListener("click", e => { const b = e.target.closest(".life"); if (b && teaser) { location.href = `timemachine.html#${b.dataset.id}`; return; } if (b) { jumpTo = Math.round(scrollFor(Number(b.dataset.z) - FOCUS)); scrollTo({ top: jumpTo, behavior: "smooth" }); } });
 
   // ── Camera ────────────────────────────────────────────────
   // Each dinosaur stands on its own lifespan line. Animals on the same side that overlapped in time get lanes further out.
   const laneX = (it, narrow) => it.side * ((narrow ? W * 0.07 : Math.min(W * 0.2, W / 2 - 320)) + it.groundLane * (narrow ? W * 0.035 : W * 0.05));
+  const TEASER_TO = 1.05; let teaserCam = 0;
   let jumpTo = null; // where a click on the rail is flying you; the settle waits until you get there
   const FOCUS = 0.18;              // the sweet spot, in steps ahead of the camera
   const FAR = 9;                   // how far ahead you can see
@@ -113,7 +116,7 @@
   function size() {
     W = $("stage").clientWidth; H = $("stage").clientHeight;
     P = Math.max(560, H * 0.95);
-    section.style.height = `${Z_END * P * speed + 1.2 * P * speed + H}px`;
+    if (!teaser) section.style.height = `${Z_END * P * speed + 1.2 * P * speed + H}px`;
     top0 = section.getBoundingClientRect().top + scrollY;
     const r = devicePixelRatio || 1;
     for (const c of [$("ground"), $("meteor")]) { c.width = W * r; c.height = H * r; c.getContext("2d").setTransform(r, 0, 0, r, 0, 0); }
@@ -157,7 +160,7 @@
   }
 
   function draw() {
-    cam = Math.max(0, (scrollY - top0) / (P * speed));
+    cam = teaser ? teaserCam : Math.max(0, (scrollY - top0) / (P * speed));
     const horizon = H * 0.42, eye = H * 0.36;
     const stage = $("stage"); stage.style.setProperty("--horizon", `${(horizon / H * 100).toFixed(1)}%`);
     const ma = maAt(cam + FOCUS), tint = tintAt(ma);
@@ -173,7 +176,7 @@
       it.bar.classList.toggle("is-alive", ma <= it.d.start && ma >= it.d.end);
       it.bar.classList.toggle("is-here", it === here && Math.abs(it.z - cam - FOCUS) < 0.9);
     }
-    $("start").style.opacity = Math.max(0, 1 - cam * 1.4);
+    $("start").style.opacity = teaser ? 1 : Math.max(0, 1 - cam * 1.4);
     const narrow = W < 700;
 
     // Dinosaurs
@@ -313,7 +316,7 @@
   // ── Scrolling ─────────────────────────────────────────────
   let queued = false, settleTimer = 0, touching = false;
   const frame = () => { queued = false; draw(); };
-  addEventListener("scroll", () => {
+  if (!teaser) addEventListener("scroll", () => {
     // Past the flight, nothing here needs drawing.
     if (scrollY > top0 + section.offsetHeight + 50 && cam > Z_END + 1) return;
     if (!queued) { queued = true; requestAnimationFrame(frame); }
@@ -324,6 +327,7 @@
   addEventListener("touchend", () => { touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settle, 220); }, { passive: true });
   // When you stop near a dinosaur, drift the last little way so it sits in the sweet spot. In long gaps, nothing pulls.
   function settle() {
+    if (teaser) return;
     if (jumpTo !== null) { if (Math.abs(scrollY - jumpTo) > 3) return; jumpTo = null; }
     if (!settleOn || touching || cam <= 0.05 || cam > Z_END - 1) return;
     const near = items.map(it => ({ it, d: it.z - FOCUS - cam })).sort((a, b) => Math.abs(a.d) - Math.abs(b.d))[0];
@@ -337,11 +341,22 @@
     const at = cam; lastW = w; lastH = h; size(); if (at > 0) scrollTo(0, scrollFor(at));
   });
   lastW = $("stage").clientWidth; lastH = $("stage").clientHeight;
-  $("t-blur").onchange = e => { blurOn = e.target.checked; draw(); };
-  $("t-plants").onchange = e => { plantsOn = e.target.checked; draw(); };
-  $("t-settle").onchange = e => { settleOn = e.target.checked; };
-  $("t-speed").oninput = e => { const at = cam; speed = Number(e.target.value); size(); scrollTo(0, scrollFor(at)); };
+  if ($("t-blur")) {
+    $("t-blur").onchange = e => { blurOn = e.target.checked; draw(); };
+    $("t-plants").onchange = e => { plantsOn = e.target.checked; draw(); };
+    $("t-settle").onchange = e => { settleOn = e.target.checked; };
+    $("t-speed").oninput = e => { const at = cam; speed = Number(e.target.value); size(); scrollTo(0, scrollFor(at)); };
+  }
   // Fonts arrive after the first drawing; draw again so the numbers on the ground use them.
   document.fonts && document.fonts.ready.then(draw);
   size();
+  // A link like timemachine.html#stegosaurus starts the flight right in front of that dinosaur.
+  const asked = !teaser && items.find(it => `#${it.d.id}` === location.hash);
+  if (asked) { history.scrollRestoration = "manual"; scrollTo({ top: scrollFor(asked.z - FOCUS), behavior: "instant" }); }
+  // The homepage scene glides a little way forward when it first comes into view, then holds still.
+  if (teaser && !calm) {
+    let t0 = null;
+    const glide = now => { t0 ??= now; const t = Math.min(1, (now - t0) / 4200); teaserCam = TEASER_TO * (1 - Math.pow(1 - t, 3)); draw(); if (t < 1) requestAnimationFrame(glide); };
+    new IntersectionObserver((seen, io) => { if (seen[0].isIntersecting) { io.disconnect(); requestAnimationFrame(glide); } }, { threshold: 0.3 }).observe(section);
+  } else if (teaser) { teaserCam = TEASER_TO; draw(); }
 })();
