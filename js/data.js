@@ -130,7 +130,7 @@ const DINOS = [
     id: "spinosaurus", name: "Spinosaurus", say: "SPY-no-SORE-us", meaning: "spine lizard",
     start: 100, end: 94, group: "theropoda", diet: "piscivore", body: "biped",
     lengthM: 14, weightKg: 7000, found: "Northern Africa", continents: ["Africa"],
-    fact: "Longer than T. rex! It spent lots of time in rivers, hunting giant fish.",
+    fact: "Longer than T.\u00a0rex! It spent lots of time in rivers, hunting giant fish.",
     about: "A huge hunter with a sail on its back made of spines up to 1.6 meters (5 feet) tall, and a long, narrow snout like a crocodile’s. Its bones were dense, which may have helped it stay underwater. The first skeleton ever found was destroyed in a bombing raid during World War II."
   },
   {
@@ -172,21 +172,21 @@ const DINOS = [
     id: "triceratops", name: "Triceratops", say: "try-SAIR-uh-tops", meaning: "three-horned face",
     start: 68, end: 66, group: "marginocephalia", diet: "herbivore", body: "quad",
     lengthM: 9, weightKg: 9000, found: "Western USA & Canada", continents: ["North America"],
-    fact: "Triceratops lived at the same time and place as T. rex, which probably hunted it.",
+    fact: "Triceratops lived at the same time and place as T.\u00a0rex, which probably hunted it.",
     about: "One of the last dinosaurs, and one of the most common big animals of its time in North America. It had a sharp beak for cutting tough plants, two long horns above its eyes, a short one on its nose, and a wide bony frill. The frill may have been for showing off, or for protection."
   },
   {
     id: "dakotaraptor", name: "Dakotaraptor", say: "dah-KOH-tuh-RAP-tor", meaning: "Dakota thief",
     start: 67, end: 66, group: "theropoda", diet: "carnivore", body: "biped",
     lengthM: 5.5, weightKg: 300, found: "South Dakota, USA", continents: ["North America"],
-    fact: "A raptor as long as a car, it hunted alongside T. rex. Bumps on its arm bone show where big feathers grew.",
+    fact: "A raptor as long as a car, it hunted alongside T.\u00a0rex. Bumps on its arm bone show where big feathers grew.",
     about: "One of the biggest raptors ever found, from the forests and river plains of what is now South Dakota in the last million years before the asteroid. It was fast and long-legged, with a large sickle claw on each foot. It probably hunted smaller dinosaurs, and maybe the young of bigger ones."
   },
   {
     id: "tyrannosaurus", name: "Tyrannosaurus rex", say: "tie-RAN-oh-SORE-us rex", meaning: "tyrant lizard king",
     start: 68, end: 66, group: "theropoda", diet: "carnivore", body: "biped",
     lengthM: 12, weightKg: 8000, found: "Western USA & Canada", continents: ["North America"],
-    fact: "T. rex lived closer in time to us than to Stegosaurus!",
+    fact: "T.\u00a0rex lived closer in time to us than to Stegosaurus!",
     about: "One of the biggest meat-eaters ever to walk on land, with the strongest bite of any land animal we know. Its arms were small, with two fingers each, but its huge head, sharp sense of smell and forward-facing eyes made it a powerful hunter. Sue, the most complete skeleton, is in Chicago."
   }
 ];
