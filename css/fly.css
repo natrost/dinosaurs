@@ -18,14 +18,14 @@
 .fly-card .when { font: 900 12px/1.2 var(--label); text-transform: uppercase; letter-spacing: .05em; }
 .fly-card .when i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); border: 2px solid var(--ink); margin-right: 6px; vertical-align: -1px; font-style: normal; }
 .fly-card h2 { margin: 6px 0 8px; font: 400 44px/1 var(--display); }
-.fly-card p { margin: 0 0 10px; font: 400 16px/1.35 var(--type); }
+.fly-card p { margin: 0 0 10px; font: var(--type-weight) 16px/1.35 var(--type); }
 .fly-card .go { font: 900 13px/1 var(--label); text-transform: uppercase; border-bottom: 3px solid var(--c); padding-bottom: 3px; }
 .fly-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
 
 .fly-moment { width: 360px; text-align: center; transform-origin: 50% 0; }
 .fly-moment b { display: block; font: 900 13px/1.2 var(--label); text-transform: uppercase; letter-spacing: .06em; }
 .fly-moment strong { display: block; margin: 4px 0 6px; font: 400 34px/1.05 var(--display); }
-.fly-moment span { font: 400 15px/1.35 var(--type); }
+.fly-moment span { font: var(--type-weight) 15px/1.35 var(--type); }
 
 .fly-flash { position: absolute; inset: 0; z-index: 2; background: #fff8e4; opacity: 0; pointer-events: none; }
 
@@ -46,14 +46,14 @@
 .fly-rail .life.is-alive { width: 9px; margin-left: -1px; background: color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 0 0 1.5px var(--ink); }
 .fly-rail .life.is-alive i { background: var(--c); }
 .fly-rail .life b { display: none; position: absolute; left: calc(var(--labels) - var(--x)); top: 50%; transform: translateY(-50%); font: 900 12px/1 var(--label); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; text-align: left; color: var(--ink); }
-.fly-rail .life b small { display: block; margin-top: 3px; font: 400 11px/1 var(--type); text-transform: none; letter-spacing: 0; }
+.fly-rail .life b small { display: block; margin-top: 3px; font: var(--type-weight) 11px/1 var(--type); text-transform: none; letter-spacing: 0; }
 .fly-rail .life.is-here b { display: block; }
 .fly-rail .now { position: absolute; left: -5px; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: var(--ivory); border: 3px solid var(--ink); }
 .fly-rail .now::after { content: ""; position: absolute; left: 14px; top: 6px; width: calc(var(--labels) - 18px); height: 2px; background: var(--ink); }
 
 .fly-start, .fly-end { position: absolute; z-index: 4; left: 50%; top: 12svh; width: min(580px, 86vw); transform: translateX(-50%); text-align: center; pointer-events: none; transition: opacity .4s; }
 .fly-start h1, .fly-start h2, .fly-end h2 { margin: 0 0 12px; font: 400 clamp(38px, 5vw, 72px)/1 var(--display); }
-.fly-start p, .fly-end p { margin: 0; font: 400 17px/1.4 var(--type); }
+.fly-start p, .fly-end p { margin: 0; font: var(--type-weight) 17px/1.4 var(--type); }
 .fly-start .hint { margin-top: 18px; font: 900 13px/1 var(--label); text-transform: uppercase; letter-spacing: .06em; }
 .fly-end { opacity: 0; top: 28svh; }
 .fly-start a, .fly-end a { pointer-events: auto; font: 900 13px/1 var(--label); text-transform: uppercase; display: inline-block; margin-top: 18px; border-bottom: 3px solid var(--ink); color: var(--ink); text-decoration: none; padding-bottom: 3px; }

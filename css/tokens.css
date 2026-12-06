@@ -13,7 +13,8 @@
   --clay: #e87350;      /* Triassic */
   --display: "bookmania", "Bookman Old Style", Georgia, serif;   /* titles */
   --label: "gotham", "Archivo", sans-serif;                      /* labels, buttons, giant words */
-  --type: "bulletin-typewriter-mn", "Bulletin Typewriter MN", "American Typewriter", "Courier New", monospace; /* reading text */
+  --type: "bookmania", "Bookman Old Style", Georgia, serif;      /* reading text */
+  --type-weight: 600;   /* Bookmania Semibold. Until it is in the Adobe Fonts kit, browsers show Bold (700). */
   --body: var(--label);
   --pen: var(--type);
 }
