@@ -121,6 +121,8 @@ function renderPage(d) {
       <a class="club-globe" id="fact-globe" href="#stage" tabindex="-1" aria-hidden="true">${art && art.globe ? `<img src="${art.globe}" width="225" height="221" alt="">` : ""}</a>
     </section>
 
+    ${d.about ? `<section class="club-about"><h2>What was it like?</h2><p>${d.about}</p></section>` : ""}
+
     ${typeof photosHTML === "function" ? photosHTML(d) : ""}
 
     <section class="club-fun${d.fact.length > 90 ? " is-long" : d.fact.length > 65 ? " is-medium" : ""}"><h2>Fun fact</h2><p>${d.fact}</p></section>
