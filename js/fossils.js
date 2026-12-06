@@ -1,6 +1,6 @@
 // Fossil records from the Paleobiology Database (paleobiodb.org, CC0), downloaded 2026-11-23 and cleaned:
 // removed uncertain identifications, Greenland's Plateosaurus (renamed Issi in 2021), records reassigned to other animals, records of the wrong age, and
-// countries with only one or two unconfirmed records. sites are [latitude, longitude, number of records],
+// countries with only one or two unconfirmed records. Dakotaraptor was added 2026-12-06. sites are [latitude, longitude, number of records],
 // grouped to the nearest 0.2 degrees.
 const FOSSILS = {
   eoraptor: {"total":1,"countries":[["Argentina",1]],"sites":[[-31.2,-69.0,1]]},
@@ -17,6 +17,7 @@ const FOSSILS = {
   spinosaurus: {"total":31,"countries":[["Morocco",18],["Niger",5],["Egypt",4],["Algeria",4]],"sites":[[16.2,10.6,1],[17.0,7.8,1],[17.0,8.0,1],[18.0,5.6,2],[28.4,9.4,1],[28.4,29.0,3],[28.4,29.2,1],[29.6,2.0,1],[30.0,-5.2,1],[30.6,-4.8,2],[30.8,-4.0,4],[30.8,-3.8,4],[31.0,-3.8,1],[31.6,-4.6,1],[31.6,-4.4,1],[31.6,-4.2,3],[31.6,-4.0,1],[31.6,-2.4,1],[32.0,-2.6,1]]},
   argentinosaurus: {"total":1,"countries":[["Argentina",1]],"sites":[[-39.0,-69.0,1]]},
   parasaurolophus: {"total":16,"countries":[["United States",12],["Canada",4]],"sites":[[36.0,-108.0,1],[36.2,-108.2,2],[36.2,-108.0,1],[36.4,-108.2,2],[36.4,-108.0,4],[37.6,-111.8,2],[50.8,-111.6,3],[50.8,-111.4,1]]},
+  dakotaraptor: {"total":2,"countries":[["United States",2]],"sites":[[45.0,-103.2,1],[45.2,-103.2,1]]},
   velociraptor: {"total":15,"countries":[["Mongolia",14],["China",1]],"sites":[[41.8,106.8,1],[43.2,99.6,1],[43.6,101.0,2],[43.6,107.8,1],[44.0,103.0,1],[44.0,104.0,2],[44.2,103.2,3],[44.2,103.4,2],[44.2,103.6,1],[44.2,103.8,1]]},
   ankylosaurus: {"total":15,"countries":[["United States",12],["Canada",3]],"sites":[[41.6,-108.6,1],[41.8,-107.0,1],[42.0,-106.8,4],[43.2,-104.6,1],[43.4,-104.4,1],[45.0,-103.2,1],[45.6,-105.2,1],[47.6,-107.0,1],[47.6,-106.6,1],[50.0,-108.0,1],[51.8,-113.0,2]]},
   pachycephalosaurus: {"total":31,"countries":[["United States",30],["Canada",1]],"sites":[[39.8,-105.0,1],[41.8,-107.0,1],[42.0,-106.8,2],[43.2,-104.6,3],[43.4,-104.4,3],[45.0,-103.2,2],[45.0,-102.0,1],[45.2,-105.0,1],[45.6,-105.0,1],[45.6,-101.4,2],[45.8,-105.0,2],[45.8,-104.8,1],[46.4,-103.8,1],[47.0,-107.4,1],[47.6,-107.0,1],[47.6,-106.4,4],[47.6,-106.2,1],[47.8,-106.2,1],[48.0,-106.4,1],[50.8,-111.6,1]]},

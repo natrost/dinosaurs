@@ -5,8 +5,11 @@
   if (!$("stage")) return;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const q = new URLSearchParams(location.search);
-  const ART = q.get("art") === "side" ? id => `images/side/${id}.webp` : id => HERO_ART[id].src;
-  const ARTSIZE = q.get("art") === "side" ? () => [1200, 524] : id => [HERO_ART[id].w, HERO_ART[id].h];
+  // A dinosaur with no painting yet flies past as its silhouette.
+  const shadow = id => { const d = DINOS.find(x => x.id === id), s = silhouetteOf(d, "#000");
+    return SILHOUETTES[id] ? `images/silhouettes/${id}.svg` : `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 ${s.h}">${s.shape}</svg>`)}`; };
+  const ART = q.get("art") === "side" ? id => `images/side/${id}.webp` : id => HERO_ART[id] ? HERO_ART[id].src : shadow(id);
+  const ARTSIZE = q.get("art") === "side" ? () => [1200, 524] : id => HERO_ART[id] ? [HERO_ART[id].w, HERO_ART[id].h] : [100, silhouetteOf(DINOS.find(x => x.id === id), "").h];
   if (q.has("tune")) $("tune").hidden = false;
   const section = document.getElementById("fly");
   // On the homepage the flight is a single still scene that leads to the Time machine page.

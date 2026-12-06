@@ -82,7 +82,7 @@ function sayList(list) {
   $("alive").className = `globe-alive${ma === 0 ? " is-many" : ""}${focus ? " has-focus" : ""}`;
   $("alive").innerHTML = list.length
     ? list.map(o => `<li><button type="button" data-pick="${o.d.id}" aria-pressed="${o.d.id === focus}"><b>${o.d.name}</b>${ma === 0 ? "" : ` <span>${o.d.found}</span>`}</button>${ma === 0 ? "" : `<a class="go" data-over="${o.d.id}" href="dino.html?id=${o.d.id}" aria-label="All about ${o.d.name}" title="All about ${o.d.name}">→</a>`}</li>`).join("")
-    : ma < 66 ? "" : "<li>None of our 19 at this moment. Keep sliding.</li>";
+    : ma < 66 ? "" : "<li>None of our 20 at this moment. Keep sliding.</li>";
   if (held) { const b = $("alive").querySelector(`[data-pick="${held}"]`); if (b) b.focus({ preventScroll: true }); }
   const o = focus && CAST.find(x => x.d.id === focus), f = o && FOSSILS[focus], count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   $("detail").innerHTML = o
@@ -120,7 +120,7 @@ function setPin(lat, lng, name, label = "you") {
   const then = piece.oldest >= 68 ? latLng(turn(plateTurn(piece.plate, 68), pin.v)) : null;
   const top = ranked[0];
   $("near").innerHTML = `
-    <p class="near-head"><strong>${top.o.d.name}</strong> is the closest of our 19 to ${name || "your pin"}: fossils were found ${sayMiles(top.m)} away.</p>
+    <p class="near-head"><strong>${top.o.d.name}</strong> is the closest of our 20 to ${name || "your pin"}: fossils were found ${sayMiles(top.m)} away.</p>
     ${then ? `<p>When T. rex was alive, that ground sat near latitude ${Math.abs(Math.round(then[0]))}° ${then[0] >= 0 ? "north" : "south"}. Today it’s at ${Math.abs(Math.round(lat))}° ${lat >= 0 ? "north" : "south"}. Slide back in time and watch your pin ride along.</p>` : `<p>The map model we use doesn’t trace this bit of land back that far, so your pin only shows on today’s globe.</p>`}
     <ol class="near-list">${ranked.slice(0, 8).map(({ o, m }) => `<li style="--tint:${periodOf(o.d).color}"><button type="button" data-go="${o.d.id}">${silhouetteSVG(o.d, "var(--ink)")}<span><b>${o.d.name}</b>${sayMiles(m)}<br>${o.d.start}–${o.d.end} million years ago</span></button></li>`).join("")}</ol>`;
   dirty = true;

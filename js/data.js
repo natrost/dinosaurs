@@ -158,6 +158,12 @@ const DINOS = [
     fact: "Triceratops lived at the same time and place as T. rex, which probably hunted it."
   },
   {
+    id: "dakotaraptor", name: "Dakotaraptor", say: "dah-KOH-tuh-RAP-tor", meaning: "Dakota thief",
+    start: 67, end: 66, group: "theropoda", diet: "carnivore", body: "biped",
+    lengthM: 5.5, weightKg: 300, found: "South Dakota, USA", continents: ["North America"],
+    fact: "A raptor as long as a car, it hunted alongside T. rex. Bumps on its arm bone show where big feathers grew."
+  },
+  {
     id: "tyrannosaurus", name: "Tyrannosaurus rex", say: "tie-RAN-oh-SORE-us rex", meaning: "tyrant lizard king",
     start: 68, end: 66, group: "theropoda", diet: "carnivore", body: "biped",
     lengthM: 12, weightKg: 8000, found: "Western USA & Canada", continents: ["North America"],
