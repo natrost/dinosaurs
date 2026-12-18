@@ -15,9 +15,9 @@
 
 /* ── The dig: full width, the words sit on the dirt ── */
 .dig.bleed { padding: 0; background: #17100b; color: var(--ivory); }
-.dig-site { position: relative; height: clamp(560px, 56vw, 92svh); overflow: hidden; isolation: isolate; background: #3a281b; user-select: none; -webkit-user-select: none; }
+.dig-site { position: relative; height: clamp(560px, 56vw, 92svh); overflow: hidden; isolation: isolate; background: #887665; user-select: none; -webkit-user-select: none; }
 .dig-site canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#dig-dirt { touch-action: none; transition: opacity 1.1s; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .5)); }
+#dig-dirt { touch-action: none; transition: opacity 1.1s; filter: drop-shadow(0 2px 2px rgba(25, 19, 13, .32)); }
 .dig-site.is-found #dig-dirt { opacity: 0; pointer-events: none; }
 #dig-dust { pointer-events: none; }
 /* shade under the words so they read on any patch of dirt */
@@ -26,7 +26,7 @@
 .dig-kicker { margin: 0 0 .9em; font: 900 clamp(12px, 1vw, 16px)/1 var(--label); text-transform: uppercase; letter-spacing: .12em; color: var(--amber); }
 .dig-words h2 { margin-bottom: .25em; color: #fff; font-size: clamp(44px, 6.2vw, 112px); }
 .dig-words p:last-child { max-width: 24ch; margin: 0; font-size: clamp(17px, 1.5vw, 26px); }
-.dig-brush { position: absolute; left: 0; top: 0; z-index: 3; width: clamp(84px, 9vw, 150px); height: auto; pointer-events: none; opacity: 0; transition: opacity .15s; transform-origin: 7% 94%; }
+.dig-brush { position: absolute; left: 0; top: 0; z-index: 3; width: clamp(100px, 11vw, 154px); height: auto; pointer-events: none; opacity: 0; transition: opacity .12s; transform-origin: 7% 93.5%; filter: drop-shadow(2px 4px 3px rgba(20, 14, 9, .4)); }
 .dig-site.is-brushing .dig-brush, .dig-site.is-hover .dig-brush { opacity: 1; }
 @media (hover: hover) { .dig-site:not(.is-found) #dig-dirt { cursor: none; } }
 .dig-bar { position: absolute; z-index: 2; left: var(--edge); right: var(--edge); bottom: clamp(16px, 2.4vw, 36px); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px 22px; max-width: 980px; margin: 0 auto; padding: 10px 10px 10px 24px; border-radius: 99px; background: rgba(22, 13, 6, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; pointer-events: none; }

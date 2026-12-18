@@ -19,9 +19,9 @@ let now = null, mask = [], total = 1, ready = false, over = false, shown = 0;
 
 // The same random numbers each time, so a dig looks the same if it's redrawn.
 const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-// Soil on top, packed rock underneath: images/dig/dirt.webp and bed.webp, shifted a little for each dig.
+// Soil on top, packed rock underneath: images/dig/soil-photo.webp and bed.webp, shifted a little for each dig.
 const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-const TEX = Promise.all([load("images/dig/dirt.webp"), load("images/dig/bed.webp")]);
+const TEX = Promise.all([load("images/dig/soil-photo.webp"), load("images/dig/bed.webp")]);
 let dirtImg = null, bedImg = null;
 function cover(c, img, rnd, fallback) {
   c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
@@ -36,7 +36,7 @@ function drawRock(rnd) {
   g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(20,10,4,.35)");
   B.fillStyle = g; B.fillRect(0, 0, W, H);
 }
-function drawDirt(rnd) { cover(D, dirtImg, rnd, "#c08f58"); }
+function drawDirt(rnd) { cover(D, dirtImg, rnd, "#887665"); }
 
 function start(id) {
   now = id; ready = false; over = false; shown = 0;
@@ -99,28 +99,41 @@ function next() {
 }
 
 // ── Brushing ─────────────────────────────────────────────────
-// Each stroke is a fan of soft bristle marks, so it takes a couple of passes, like a real brush.
-const bristles = Array.from({ length: 26 }, (_, i) => ({ a: i * 2.4, r: Math.sqrt(i / 26), s: .16 + (i * 37 % 10) / 40 }));
+// A compact, textured bristle stamp. The centre clears naturally while the
+// irregular feathered edge leaves fine grains rather than a circular cookie cut.
+const stamp = document.createElement("canvas");
+stamp.width = stamp.height = 96;
+const S = stamp.getContext("2d"), pixels = S.createImageData(96, 96), grit = dice(7183);
+for (let j = 0; j < 96; j++) for (let i = 0; i < 96; i++) {
+  const x = (i - 47.5) / 46, y = (j - 47.5) / 46;
+  const angle = Math.atan2(y, x);
+  const distance = Math.hypot(x, y) / (1 + .04 * Math.sin(angle * 7) + .03 * Math.cos(angle * 11));
+  const edge = Math.max(0, Math.min(1, (1 - distance) / .34));
+  pixels.data[(j * 96 + i) * 4 + 3] = Math.round(255 * edge * (.78 + .22 * grit()));
+}
+S.putImageData(pixels, 0, 0);
 function dab(x, y, R) {
   D.globalCompositeOperation = "destination-out";
-  for (const b of bristles) {
-    const r = R * b.s * 1.5, bx = x + Math.cos(b.a) * b.r * R, by = y + Math.sin(b.a) * b.r * R * .85;
-    D.globalAlpha = .2;
-    D.beginPath(); D.arc(bx, by, r, 0, 7); D.fill();
-  }
+  D.globalAlpha = .91;
+  D.drawImage(stamp, x - R, y - R * .84, R * 2, R * 1.68);
   D.globalAlpha = 1;
+  D.globalCompositeOperation = "source-over";
 }
-let last = null, specks = [], flying = false, due = 0;
-const DUST = ["#d9bb8f", "#c49a68", "#a97c4f", "#e6cfa6", "#8d6440"];
+let last = null, specks = [], flying = false, due = 0, pointerKind = "mouse";
+const DUST = ["#b2a18b", "#978571", "#7c6c5a", "#d1c0aa", "#6e5e4c"];
 const spot = e => { const r = dirt.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
-const size = () => W / dirt.getBoundingClientRect().width * Math.max(22, dirt.getBoundingClientRect().width * .034);
+const size = () => {
+  const width = dirt.getBoundingClientRect().width;
+  const px = pointerKind === "touch" ? 24 : Math.min(19, Math.max(13, width * .014));
+  return W / width * px;
+};
 function sweep(x0, y0, x1, y1) {
   const R = size(), far = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(far / (R * .32)));
   for (let i = 1; i <= n; i++) dab(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, R);
   if (!calm) {
-    for (let i = 0; i < Math.min(10, 2 + far / 14) && specks.length < 260; i++) {
+    for (let i = 0; i < Math.min(5, 1 + far / 18) && specks.length < 120; i++) {
       const a = Math.random() * 6.283, v = 1 + Math.random() * 4;
-      specks.push({ x: x1 / 2 + (Math.random() - .5) * R * .8, y: y1 / 2 + (Math.random() - .5) * R * .7, vx: Math.cos(a) * v + (x1 - x0) * .03, vy: Math.sin(a) * v - 1.5, r: .8 + Math.random() * 3, t: 1, c: DUST[Math.floor(Math.random() * DUST.length)] });
+      specks.push({ x: x1 / 2 + (Math.random() - .5) * R * .8, y: y1 / 2 + (Math.random() - .5) * R * .7, vx: Math.cos(a) * v + (x1 - x0) * .03, vy: Math.sin(a) * v - 1.5, r: .25 + Math.random() * 1.35, t: 1, c: DUST[Math.floor(Math.random() * DUST.length)] });
     }
     if (!flying) { flying = true; requestAnimationFrame(fly); }
   }
@@ -132,7 +145,7 @@ function fly() {
   specks = specks.filter(s => (s.t -= .03) > 0);
   for (const s of specks) {
     s.x += s.vx; s.y += s.vy; s.vy += .22; s.vx *= .97;
-    P.globalAlpha = s.t * .9; P.fillStyle = s.c;
+    P.globalAlpha = s.t * .65; P.fillStyle = s.c;
     P.beginPath(); P.arc(s.x, s.y, s.r, 0, 7); P.fill();
   }
   P.globalAlpha = 1;
@@ -142,12 +155,12 @@ function fly() {
 function moveBrush(e) {
   const r = site.getBoundingClientRect(), b = $("dig-brush"), lean = last && !calm ? Math.sin(performance.now() / 60) * 7 : 0;
   // The tip of the bristles sits under the pointer.
-  b.style.transform = `translate(${e.clientX - r.left - site.clientLeft - b.clientWidth * .075}px, ${e.clientY - r.top - site.clientTop - b.clientHeight * .94}px) rotate(${lean}deg)`;
+  b.style.transform = `translate(${e.clientX - r.left - site.clientLeft - b.clientWidth * .07}px, ${e.clientY - r.top - site.clientTop - b.clientHeight * .935}px) rotate(${lean}deg)`;
 }
 dirt.addEventListener("pointerdown", e => {
   if (over || e.button) return;
   try { dirt.setPointerCapture(e.pointerId); } catch {}
-  last = spot(e); site.classList.add("is-brushing"); moveBrush(e);
+  pointerKind = e.pointerType; last = spot(e); site.classList.add("is-brushing"); moveBrush(e);
   sweep(...last, last[0] + .1, last[1]);
 });
 dirt.addEventListener("pointermove", e => {
@@ -157,7 +170,7 @@ dirt.addEventListener("pointermove", e => {
   for (const c of e.getCoalescedEvents ? [...e.getCoalescedEvents(), e] : [e]) { const p = spot(c); sweep(...last, ...p); last = p; }
 });
 const lift = () => { if (last) { last = null; measure(); } site.classList.remove("is-brushing"); };
-for (const t of ["pointerup", "pointercancel"]) dirt.addEventListener(t, lift);
+for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) dirt.addEventListener(t, lift);
 dirt.addEventListener("pointerleave", () => site.classList.remove("is-hover"));
 
 $("dig-all").addEventListener("click", () => { reveal(); $("dig-go").focus({ preventScroll: true }); });
