@@ -8,44 +8,40 @@
   <link rel="stylesheet" href="https://use.typekit.net/xng4qie.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/fly.css">
+  <link rel="stylesheet" href="css/time-cards.css">
 </head>
-<body class="club fly-page">
+<body class="club time-cards-page">
   <header class="club-header">
     <a class="club-logo" href="index.html"><img src="images/logo.svg" width="155" height="66" alt="The Dino Field Club"></a>
     <nav class="club-nav"><a href="index.html">Home</a><a href="timemachine.html">Time machine</a><a href="dinos.html">All dinos</a><a href="globe.html">Globe</a><a href="compare.html">Compare dinos</a></nav>
   </header>
 
   <main>
-    <!-- The time machine: scroll forward from 252 to 66 million years ago -->
-    <section class="fly bleed" id="fly" aria-labelledby="fly-title">
-      <div class="fly-stage" id="fly-stage">
-        <canvas id="fly-ground" aria-hidden="true"></canvas>
-        <canvas id="fly-meteor" aria-hidden="true"></canvas>
-        <div class="fly-world" id="fly-world"></div>
-        <div class="fly-flash" id="fly-flash"></div>
-        <div class="fly-rail" id="fly-rail" aria-hidden="true"></div>
-        <div class="fly-year" aria-hidden="true"><div class="num" id="fly-year">252</div><div class="unit">million years ago</div><div class="per" id="fly-per">Triassic</div></div>
-        <div class="fly-start" id="fly-start">
-          <h1 id="fly-title">Time machine</h1>
-          <p>Fly from 252 to 66 million years ago. The first dinosaurs haven’t appeared yet: keep scrolling to fly forward and meet them as they arrive.</p>
-          <p class="hint">Scroll ↓ <a class="skip" href="dinos.html">See them all at once</a></p>
+    <section class="time-flight bleed" id="time-flight" aria-labelledby="time-title">
+      <div class="time-stage" id="time-stage">
+        <div class="time-hud">
+          <h1 id="time-title">Time machine</h1>
+          <div class="time-clock"><span id="time-year">252</span><div><span>million years ago</span><strong id="time-period">Triassic</strong></div></div>
+          <a href="dinos.html" class="time-all">All dinosaurs ↗</a>
         </div>
-        <div class="fly-end" id="fly-end">
-          <h2>66 million years ago</h2>
-          <p>An asteroid about 6 miles wide hit Earth. About three-quarters of all kinds of animals were wiped out, including every dinosaur except the birds. Birds are the dinosaurs still with us today.</p>
-          <a href="dinos.html">See all the dinosaurs</a> <a href="index.html#dig">Dig up a skeleton</a>
+        <div class="time-world" id="time-world"></div>
+        <div class="time-controls">
+          <div class="time-controls-top">
+            <button type="button" id="time-prev" aria-label="Previous card">←</button>
+            <span id="time-current">The age of dinosaurs</span>
+            <button type="button" id="time-next" aria-label="Next card">→</button>
+          </div>
+          <div class="time-scale">
+            <div class="time-bands" id="time-bands"></div>
+            <input type="range" id="time-range" min="66" max="252" step="0.1" value="252" aria-label="Travel through time">
+          </div>
+          <div class="time-scale-labels"><span>252 Ma</span><span>66 Ma</span></div>
         </div>
-        <form class="fly-tune" id="fly-tune" hidden>
-          <label><input type="checkbox" id="fly-t-blur" checked> Depth blur</label>
-          <label><input type="checkbox" id="fly-t-plants" checked> Plants</label>
-          <label><input type="checkbox" id="fly-t-settle" checked> Settle on each dinosaur</label>
-          <label>Speed <input type="range" id="fly-t-speed" min="0.3" max="1" step="0.05" value="0.55"></label>
-        </form>
       </div>
-      <div class="fly-list">
-        <h2>The dinosaurs, oldest first</h2>
-        <div class="grid" id="fly-list-grid"></div>
+      <div class="time-list" id="time-list">
+        <h2>The age of dinosaurs</h2>
+        <p>Explore dinosaurs and milestones in chronological order.</p>
+        <div class="time-list-grid" id="time-list-grid"></div>
       </div>
     </section>
 
@@ -66,6 +62,6 @@
   <script src="js/data.js"></script>
   <script src="js/silhouettes.js"></script>
   <script src="js/common.js"></script>
-  <script src="js/fly.js"></script>
+  <script src="js/time-cards.js"></script>
 </body>
 </html>
