@@ -19,10 +19,10 @@ let now = null, mask = [], total = 1, ready = false, over = false, shown = 0;
 
 // The same random numbers each time, so a dig looks the same if it's redrawn.
 const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-// Soil on top, packed rock underneath: images/dig/soil-photo.webp and bed.webp, shifted a little for each dig.
+// One soil photograph for both layers; mirror and shade the exposed ground beneath the bones.
 const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-const TEX = Promise.all([load("images/dig/soil-photo.webp"), load("images/dig/bed.webp")]);
-let dirtImg = null, bedImg = null;
+const TEX = load("images/dig/soil-photo.webp");
+let dirtImg = null;
 function cover(c, img, rnd, fallback) {
   c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
   if (!img) { c.fillStyle = fallback; c.fillRect(0, 0, W, H); return; }
@@ -30,10 +30,14 @@ function cover(c, img, rnd, fallback) {
   c.drawImage(img, -rnd() * (w - W), -rnd() * (h - H), w, h);
 }
 function drawRock(rnd) {
-  cover(B, bedImg, rnd, "#54392a");
-  // a little damp and dark around where the skeleton lies
+  B.save();
+  B.translate(W, 0); B.scale(-1, 1);
+  cover(B, dirtImg, rnd, "#887665");
+  B.restore();
+  // Keep the same grains and stones; only a subtle darker tone for exposed soil.
+  B.fillStyle = "rgba(24,20,16,.16)"; B.fillRect(0, 0, W, H);
   const g = B.createRadialGradient(W * .55, H * .56, 0, W * .55, H * .56, W * .6);
-  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(20,10,4,.35)");
+  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(24,20,16,.09)");
   B.fillStyle = g; B.fillRect(0, 0, W, H);
 }
 function drawDirt(rnd) { cover(D, dirtImg, rnd, "#887665"); }
@@ -176,5 +180,5 @@ dirt.addEventListener("pointerleave", () => site.classList.remove("is-hover"));
 $("dig-all").addEventListener("click", () => { reveal(); $("dig-go").focus({ preventScroll: true }); });
 $("dig-next").addEventListener("click", () => { next(); $("dig-all").focus({ preventScroll: true }); });
 showCase();
-TEX.then(([d, b]) => { dirtImg = d; bedImg = b; next(); });
+TEX.then(d => { dirtImg = d; next(); });
 }
