@@ -304,6 +304,9 @@ body::after {
 @media print { body::after { display:none; } }
 
 /* Dark, seamless header for the homepage feature and the immersive timeline. */
-.club.home .club-header, .club.time-cards-page .club-header { margin:0; padding-inline:var(--edge); background:#171915; color:var(--ivory); border-bottom:1px solid #ffffff18; }
+.club.home .club-header, .club.time-cards-page .club-header { margin:0; padding-inline:var(--edge); background:#171915; color:var(--ivory); border-bottom:0; }
 .club.home .club-logo img, .club.time-cards-page .club-logo img { filter:invert(1); }
 .club.home .club-header a:focus-visible, .club.time-cards-page .club-header a:focus-visible { outline-color:var(--ivory); }
+
+/* The full-screen homepage hero extends beneath its navigation. */
+.club.home .club-header { position:absolute; inset:0 0 auto; z-index:10; background:transparent; }
