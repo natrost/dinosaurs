@@ -2,7 +2,7 @@
 .time-flight.bleed { position:relative; padding:0; }
 .time-stage { display:none; }
 .time-flight.is-enhanced .time-stage { display:block; position:sticky; top:0; height:100svh; min-height:0; overflow:hidden; isolation:isolate; color:#f6f4e9; background:#171915; --accent:#e87350; }
-.time-stage::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 36%, color-mix(in srgb, var(--accent) 13%, #262923) 0%, #171915 69%); }
+.time-stage::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to bottom,#171915 0%,transparent 20%), radial-gradient(ellipse at 50% 39%, color-mix(in srgb, var(--accent) 13%, #262923) 0%, #171915 69%); }
 .time-hud { position:absolute; z-index:5; inset:0 0 auto; padding:clamp(18px,3vw,46px) clamp(20px,4vw,64px); display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center; gap:12px; pointer-events:none; }
 .time-hud h1 { font:400 clamp(23px,2.65vw,42px)/1.05 var(--display); margin:0; letter-spacing:-.04em; }
 .time-clock { display:flex; justify-content:center; align-items:center; gap:14px; }
