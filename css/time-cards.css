@@ -13,13 +13,15 @@
 .time-all { pointer-events:auto; justify-self:end; font:600 12px/1.25 var(--label); text-decoration:none; border-bottom:1px solid #a5a59a; padding:0 0 4px; }
 .time-all:hover { color:var(--accent); border-color:var(--accent); }
 .time-world { position:absolute; inset:clamp(85px,12svh,120px) 0 clamp(126px,15svh,146px); }
-.tc-slot { position:absolute; width:min(440px, 35vw, max(300px, 60svh)); height:min(480px, 53svh); left:50%; top:50%; transform-origin:center; will-change:transform,opacity,filter; }
+.tc-slot { position:absolute; width:min(440px, 35vw, max(300px, 60svh)); height:min(550px, 61svh, calc(100svh - 223px)); left:50%; top:50%; transform-origin:center; will-change:transform,opacity,filter; }
 .tc-card { display:flex; flex-direction:column; position:relative; overflow:hidden; isolation:isolate; width:100%; height:100%; min-width:0; border:1px solid rgba(255,255,255,.12); border-radius:22px; box-shadow:0 24px 70px #0005; color:#171915; text-decoration:none; font-family:var(--label); background:#f4f2e9; }
 .tc-meta { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; gap:8px; z-index:2; padding:18px 20px; font:700 10px/1.2 var(--label); letter-spacing:.075em; text-transform:uppercase; }
-.tc-art { position:relative; flex:1 1 0; min-height:0; margin:0; isolation:isolate; overflow:hidden; background:color-mix(in srgb, var(--accent) 12%, #f4f2e9); }
-.tc-disc { position:absolute; left:50%; top:54%; width:min(68%, 32svh); max-width:100%; aspect-ratio:1; border-radius:50%; background:var(--accent); transform:translate(-50%,-50%); z-index:-1; }
-.tc-art img,.tc-art svg { position:absolute; inset:13% 4% 4%; width:92%; height:83%; object-fit:contain; object-position:center bottom; transition:scale .35s cubic-bezier(.2,.7,.25,1); }
-.tc-dino:hover .tc-art img,.tc-dino:hover .tc-art svg { scale:1.045; }
+.tc-art { position:relative; flex:1 1 0; min-height:0; margin:0; isolation:isolate; overflow:hidden; container-type:size; --art-top:44px; --art-bottom:16px; background:color-mix(in srgb, var(--accent) 12%, #f4f2e9); }
+/* The circle fits the artwork area in both dimensions, with air above and below.
+   The animal may extend beyond the circle but stays within the card. */
+.tc-disc { position:absolute; left:50%; top:calc(50% + (var(--art-top) - var(--art-bottom)) / 2); width:max(0px,min(78cqw, calc(100cqh - var(--art-top) - var(--art-bottom)))); aspect-ratio:1; border-radius:50%; background:var(--accent); transform:translate(-50%,-50%); z-index:-1; }
+.tc-art img,.tc-art svg { position:absolute; inset:var(--art-top) 5% var(--art-bottom); width:90%; height:max(0px,calc(100% - var(--art-top) - var(--art-bottom))); object-fit:contain; object-position:center; transition:scale .35s cubic-bezier(.2,.7,.25,1); }
+.tc-dino:hover .tc-art img,.tc-dino:hover .tc-art svg { scale:1.02; }
 .tc-copy { padding:clamp(17px,2.4vw,30px); flex:none; position:relative; }
 .tc-copy h2 { font:400 clamp(27px,2.9vw,42px)/.99 var(--display); letter-spacing:-.045em; margin:0 0 10px; overflow-wrap:anywhere; }
 .tc-copy p { font:500 clamp(12px,1.1vw,16px)/1.46 var(--label); margin:0; }
@@ -67,7 +69,7 @@
 .time-stage button:focus-visible,.time-stage input:focus-visible,.time-all:focus-visible { outline:2px solid #f6f4e9; outline-offset:3px; }
 .time-list { padding:clamp(32px,5vw,72px) var(--edge); }
 .time-list-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:22px; }
-.tc-static { min-height:460px; height: min(540px, 95vw); }
+.tc-static { min-height:520px; height: min(600px, 130vw); }
 .tc-static .tc-card { box-shadow:0 10px 30px #0001; }
 .time-flight.is-enhanced .time-list { display:none; }
 @media(max-width:699px) {
@@ -76,9 +78,10 @@
   .time-clock { grid-row:2; grid-column:1/-1; justify-content:center; }
   .time-all { font-size:11px; }
   .time-world { inset:110px 0 125px; }
-  .tc-slot { width:min(81vw,420px); height:min(490px,calc(100svh - 265px)); }
+  .tc-slot { width:min(81vw,420px); height:min(550px,calc(100svh - 245px)); }
   .tc-card { border-radius:17px; }
   .tc-meta { padding:14px 15px; font-size:9px; }
+  .tc-art { --art-top:36px; --art-bottom:12px; }
   .tc-copy,.tc-event .tc-copy { padding:16px 18px 18px; }
   .tc-copy h2 { font-size:clamp(25px,7vw,34px); }
   .tc-event .tc-copy h2 { font-size:clamp(31px,9vw,43px); }
@@ -95,6 +98,7 @@
   .time-world { inset:80px 0 120px; }
   .tc-slot { height:calc(100svh - 205px); width: min(420px,48vw); }
   .tc-meta { padding:11px 15px; }
+  .tc-art { --art-top:30px; --art-bottom:10px; }
   .tc-copy,.tc-event .tc-copy { padding:14px 18px; }
   .tc-copy h2,.tc-event .tc-copy h2 { font-size:28px; margin-bottom:7px; }
   .tc-copy p { font-size:12px; }
