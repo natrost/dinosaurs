@@ -135,6 +135,13 @@ const PHOTOS = {
     {"file": "parasaurolophus-5.jpg", "w": 1280, "h": 879, "kind": "Artwork", "alt": "Parasaurolophus with Charonosaurus, a close relative.", "by": "ABelov2014", "lic": "CC BY 3.0", "licurl": "https://creativecommons.org/licenses/by/3.0", "page": "https://commons.wikimedia.org/wiki/File:Parasaurolophini.jpg"}
   ],
   dakotaraptor: [
+    {"file":"dakotaraptor-gallery-3.webp","w":1280,"h":853,"kind":"Reconstruction","alt":"Dakotaraptor in a Late Cretaceous river plain.","by":"The Dino Field Club · AI-generated"},
+    {"file":"dakotaraptor-gallery-1.webp","w":1280,"h":853,"kind":"Reconstruction","alt":"Full-body side view.","by":"The Dino Field Club · AI-generated"},
+    {"file":"dakotaraptor-gallery-6.webp","w":1000,"h":1000,"kind":"Reconstruction","alt":"Close-up of the feathered head.","by":"The Dino Field Club · AI-generated"},
+    {"file":"dakotaraptor-gallery-2.webp","w":1280,"h":853,"kind":"Reconstruction","alt":"Three-quarter front view.","by":"The Dino Field Club · AI-generated"},
+    {"file":"dakotaraptor-gallery-4.webp","w":1280,"h":853,"kind":"Reconstruction","alt":"An alternative standing view.","by":"The Dino Field Club · AI-generated"},
+    {"file":"dakotaraptor-gallery-5.webp","w":1280,"h":853,"kind":"Reconstruction","alt":"Front view in a wooded landscape.","by":"The Dino Field Club · AI-generated"},
+    {"file":"dakotaraptor-gallery-7.webp","w":1280,"h":853,"kind":"Skeleton reconstruction","alt":"An imagined mounted skeleton, not a photograph of an actual fossil.","by":"The Dino Field Club · AI-generated"},
     {"file": "dakotaraptor-1.jpg", "w": 900, "h": 456, "kind": "Artwork", "alt": "Running across open ground, painted for the scientists who named it.", "by": "Emily Willoughby", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Dakotaraptor_wiki.jpg"},
     {"file": "dakotaraptor-2.jpg", "w": 1280, "h": 892, "kind": "Artwork", "alt": "Its neighbors: T. rex, Edmontosaurus and Pachycephalosaurus. Dakotaraptor is on the right.", "by": "ABelov2014", "lic": "CC BY 3.0", "licurl": "https://creativecommons.org/licenses/by/3.0", "page": "https://commons.wikimedia.org/wiki/File:Dakotaraptor,_Edmontosaurus,_Pachycephalosaurus_and_Tyrannosaurus.jpg"},
     {"file": "dakotaraptor-3.jpg", "w": 1280, "h": 688, "kind": "Skeleton", "alt": "A skeleton at the Dinosaur Resource Center in Colorado.", "by": "ケラトプスユウタ", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Dakotaraptor.jpg"},

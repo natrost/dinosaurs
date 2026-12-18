@@ -221,6 +221,7 @@ const HERO_ART = {
   ankylosaurus: { src: "images/hero/ankylosaurus.webp", w: 1414, h: 676, at: [155, 827, 1150, 550] },
   pachycephalosaurus: { src: "images/hero/pachycephalosaurus.webp", w: 1380, h: 998, at: [155, 545, 1150, 832] },
   triceratops: { src: "images/hero/triceratops.webp", w: 1439, h: 996, at: [155, 581, 1150, 796] },
+  dakotaraptor: { src: "images/hero/dakotaraptor.webp", w: 1091, h: 824, at: [155, 508, 1150, 869] },
   argentinosaurus: { src: "images/hero/argentinosaurus.webp", w: 1451, h: 1010, at: [155, 577, 1150, 800] }
 };
 // Each period has a pair of plants (PLANTS, in common.js).

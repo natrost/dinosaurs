@@ -23,6 +23,7 @@ const SIZE_ART = {
   pachycephalosaurus: { src: "images/side/pachycephalosaurus.webp", w: 1200, h: 571, span: .96 },
   triceratops: { src: "images/side/triceratops.webp", w: 1200, h: 608, span: .96 },
   tyrannosaurus: { src: "images/side/tyrannosaurus.webp", w: 1200, h: 526, span: .96 },
+  dakotaraptor: { src: "images/side/dakotaraptor.webp", w: 1200, h: 580, span: .96 },
   argentinosaurus: { src: "images/side/argentinosaurus.webp", w: 1200, h: 386, span: .96 }
 };
 function sizeArt(d, color) {
