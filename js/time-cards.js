@@ -17,11 +17,14 @@
     ...events,
     { ma: 66, name: "The end of an era", text: "An asteroid struck Earth, ending the age of non-avian dinosaurs. Birds are the dinosaurs that survive today.", type: "extinction", ending: true }
   ].sort((a, b) => b.ma - a.ma);
+  // Fixed coordinates in a cross-section of the flight path. A card never changes lanes.
+  // Alternate across the whole field instead of swinging through the center.
+  const lanes = [[-.92,-.58],[.95,.52],[0,-1],[-.9,.73],[.9,-.75],[0,1],[-1,0],[1,0]];
   let z = 0;
   deck.forEach((item, i) => {
     if (i) z += 1.02 + .13 * Math.sqrt(Math.max(0, deck[i-1].ma - item.ma));
     item.z = z;
-    item.side = i % 2 ? 1 : -1;
+    item.lane = i === 0 || i === deck.length - 1 ? [0,0] : lanes[(i-1) % lanes.length];
   });
   const end = z;
   const label = item => item.type === "dino" ? "Dinosaur" :
@@ -112,22 +115,30 @@
       next.disabled = active === deck.length - 1;
     }
     const mobile = W < 700;
+    // All slots share a size; read layout once before the transform writes.
+    const availableX = Math.max(0, (W - deck[0].el.offsetWidth) / 2 - (mobile ? 12 : 36));
+    const availableY = Math.max(0, (world.clientHeight - deck[0].el.offsetHeight) / 2 - 10);
+    const laneX = Math.min(W * (mobile ? .10 : .30), availableX);
+    const laneY = Math.min(H * (mobile ? .07 : .19), availableY);
     for (let i = 0; i < deck.length; i++) {
       const item = deck[i], el = item.el, dz = item.z - cam;
       // In front: grow and move past the camera. Behind: shrink, recede and blur.
-      const far = dz > 5.4 || dz < -1.25;
+      const far = dz > 7.2 || dz < -1.22;
       const focused = i === active;
       el.inert = !focused;
       el.setAttribute("aria-hidden", String(!focused));
       if (far) { el.style.visibility = "hidden"; continue; }
       const ahead = Math.max(0, dz), behind = Math.max(0, -dz);
-      const scale = dz >= 0 ? 1 / (1 + .55 * ahead) : 1 + .46 * behind;
-      const lateral = dz >= 0 ? Math.sin(Math.min(ahead, 5.4) * .88) * (mobile ? W*.22 : W*.33) :
-        -Math.min(1.3, behind) * (mobile ? W*.56 : W*.68);
-      const x = item.side * lateral;
-      const y = -ahead * (mobile ? 19 : 25) + behind * 35;
-      const opacity = clamp(1 - behind * .85) * clamp(1 - Math.max(0, ahead - 1.0) * .21);
-      const blur = Math.min(10, Math.max(0, ahead - .32) * 2.0 + Math.max(0, behind - .30) * 5);
+      // A single perspective projection is applied to size AND position:
+      // x/z and y/z trace straight rays from the vanishing point, out past the viewer.
+      // The reverse scroll is the exact inverse of the forward flight.
+      const scale = 1 / Math.max(.30, 1 + .60 * dz);
+      const x = item.lane[0] * laneX * scale;
+      const y = item.lane[1] * laneY * scale;
+      // The centered opening card passes the lens itself, so clear it before it obscures the field.
+      const exitFade = item.type === "intro" ? clamp(1 - behind / .48) : clamp(1 - Math.max(0, behind - .24) / .88);
+      const opacity = exitFade * clamp(1 - Math.max(0, ahead - .9) / 7.1);
+      const blur = Math.min(10, Math.max(0, ahead - .36) * 1.85 + Math.max(0, behind - .38) * 4);
       el.style.visibility = "visible";
       el.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px),calc(-50% + ${y.toFixed(2)}px),0) scale(${scale.toFixed(4)})`;
       el.style.opacity = opacity.toFixed(3);
