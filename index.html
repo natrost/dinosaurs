@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="https://use.typekit.net/xng4qie.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/home.css?v=compact-brush">
+  <link rel="stylesheet" href="css/home.css?v=hidden-fossil">
   <link rel="stylesheet" href="css/time-teaser.css">
 </head>
 <body class="club home">
@@ -48,7 +48,7 @@
     </section>
 
     <section class="dig bleed" id="dig" aria-labelledby="dig-title">
-      <div class="dig-site" id="dig-site">
+      <div class="dig-site is-loading" id="dig-site">
         <canvas id="dig-bones" aria-hidden="true"></canvas>
         <canvas id="dig-dirt" aria-hidden="true"></canvas>
         <canvas id="dig-dust" aria-hidden="true"></canvas>
@@ -60,7 +60,7 @@
         <div class="dig-bar">
           <div class="dig-meter" aria-hidden="true"><i id="dig-fill"></i></div>
           <p class="dig-status" id="dig-status" aria-live="polite"></p>
-          <button type="button" class="button" id="dig-all">Dust it all off</button>
+          <button type="button" class="button" id="dig-all" disabled>Dust it all off</button>
         </div>
         <div class="dig-found" id="dig-found" role="status" hidden><p>You found</p><h3 id="dig-name"></h3><p id="dig-fact"></p><div class="dig-buttons"><a class="button" id="dig-go"></a><button type="button" class="button" id="dig-next">Dig somewhere else</button></div></div>
       </div>
@@ -101,6 +101,6 @@
   <script src="js/size.js"></script>
   <script src="js/time-teaser.js"></script>
   <script src="js/home.js"></script>
-  <script src="js/bones.js?v=compact-brush"></script>
+  <script src="js/bones.js?v=hidden-fossil"></script>
 </body>
 </html>

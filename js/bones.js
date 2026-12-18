@@ -15,7 +15,7 @@ small.width = SW; small.height = SH;
 let found = [];
 try { found = JSON.parse(localStorage.getItem("dino-dig")) || []; } catch {}
 found = found.filter(id => DIGS.includes(id));
-let now = null, mask = [], total = 1, ready = false, over = false, shown = 0;
+let now = null, mask = [], total = 1, ready = false, over = false, shown = 0, generation = 0;
 
 // The same random numbers each time, so a dig looks the same if it's redrawn.
 const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -44,13 +44,19 @@ function drawDirt(rnd) { cover(D, dirtImg, rnd, "#887665"); }
 
 function start(id) {
   now = id; ready = false; over = false; shown = 0;
-  const rnd = dice(DIGS.indexOf(id) * 977 + 131), img = new Image();
+  const round = ++generation, rnd = dice(DIGS.indexOf(id) * 977 + 131), img = new Image();
+  site.classList.add("is-loading");
+  site.classList.remove("is-brushing", "is-hover");
+  last = null; specks = []; P.clearRect(0, 0, dust.width, dust.height);
+  // Reset the opaque topsoil before bringing any new fossil into view.
+  // Removing is-found now snaps the dirt back to full opacity, rather than fading it in.
+  drawDirt(rnd); drawRock(rnd);
   site.classList.remove("is-found"); $("dig-found").hidden = true; $("dig-all").hidden = false;
-  drawRock(rnd); drawDirt(rnd);
+  $("dig-all").disabled = true;
   meter();
   $("dig-status").textContent = "Start brushing";
   img.onload = () => {
-    if (now !== id) return;
+    if (round !== generation) return;
     const tall = H > W * .8, w = W * (tall ? .9 : .7), h = w * img.height / img.width, k = Math.min(1, H * (tall ? .84 : .62) / h), turn = tall ? -.5 + rnd() * .16 : (rnd() - .5) * .14;
     const place = c => { c.translate(c.canvas.width * (tall ? .5 : .56), c.canvas.height * (tall ? .55 : .58)); c.scale(c.canvas.width / W, c.canvas.width / W); c.rotate(turn); c.drawImage(img, -w * k / 2, -h * k / 2, w * k, h * k); };
     B.save(); B.shadowColor = "rgba(0,0,0,.7)"; B.shadowBlur = 16; B.shadowOffsetY = 7; place(B); B.restore();
@@ -59,6 +65,7 @@ function start(id) {
     mask = [];
     for (let i = 0; i < SW * SH; i++) if (px[i * 4 + 3] > 90) mask.push(i);
     total = mask.length || 1; ready = true;
+    site.classList.remove("is-loading"); $("dig-all").disabled = false;
   };
   img.src = `images/bones/${id}.webp`;
 }
@@ -162,15 +169,16 @@ function moveBrush(e) {
   b.style.transform = `translate(${e.clientX - r.left - site.clientLeft - b.clientWidth * .145}px, ${e.clientY - r.top - site.clientTop - b.clientHeight * .845}px) rotate(${lean}deg)`;
 }
 dirt.addEventListener("pointerdown", e => {
-  if (over || e.button) return;
+  if (!ready || over || e.button) return;
   try { dirt.setPointerCapture(e.pointerId); } catch {}
   pointerKind = e.pointerType; last = spot(e); site.classList.add("is-brushing"); moveBrush(e);
   sweep(...last, last[0] + .1, last[1]);
 });
 dirt.addEventListener("pointermove", e => {
+  if (!ready || over) return;
   site.classList.toggle("is-hover", e.pointerType === "mouse");
   moveBrush(e);
-  if (!last || over) return;
+  if (!last) return;
   for (const c of e.getCoalescedEvents ? [...e.getCoalescedEvents(), e] : [e]) { const p = spot(c); sweep(...last, ...p); last = p; }
 });
 const lift = () => { if (last) { last = null; measure(); } site.classList.remove("is-brushing"); };
