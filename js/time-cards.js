@@ -17,14 +17,24 @@
     ...events,
     { ma: 66, name: "The end of an era", text: "An asteroid struck Earth, ending the age of non-avian dinosaurs. Birds are the dinosaurs that survive today.", type: "extinction", ending: true }
   ].sort((a, b) => b.ma - a.ma);
-  // Fixed coordinates in a cross-section of the flight path. A card never changes lanes.
-  // Alternate across the whole field instead of swinging through the center.
-  const lanes = [[-.92,-.58],[.95,.52],[0,-1],[-.9,.73],[.9,-.75],[0,1],[-1,0],[1,0]];
+  // Each lane has a fixed focus point and a fixed travel direction.
+  // Upper and lower lanes are offset to one side of the viewer, not directly in their face.
+  const lanes = [
+    { anchor: [-1,-.58], direction: [-1,0] },
+    { anchor: [1,.58], direction: [1,0] },
+    { anchor: [-.78,-1], direction: [0,-1] },
+    { anchor: [.78,1], direction: [0,1] },
+    { anchor: [1,-.55], direction: [1,0] },
+    { anchor: [-1,.55], direction: [-1,0] },
+    { anchor: [.78,-1], direction: [0,-1] },
+    { anchor: [-.78,1], direction: [0,1] }
+  ];
+  const center = { anchor: [0,0], direction: [0,0] };
   let z = 0;
   deck.forEach((item, i) => {
     if (i) z += 1.02 + .13 * Math.sqrt(Math.max(0, deck[i-1].ma - item.ma));
     item.z = z;
-    item.lane = i === 0 || i === deck.length - 1 ? [0,0] : lanes[(i-1) % lanes.length];
+    item.lane = i === 0 || i === deck.length - 1 ? center : lanes[(i-1) % lanes.length];
   });
   const end = z;
   const label = item => item.type === "dino" ? "Dinosaur" :
@@ -129,12 +139,17 @@
       el.setAttribute("aria-hidden", String(!focused));
       if (far) { el.style.visibility = "hidden"; continue; }
       const ahead = Math.max(0, dz), behind = Math.max(0, -dz);
-      // A single perspective projection is applied to size AND position:
-      // x/z and y/z trace straight rays from the vanishing point, out past the viewer.
-      // The reverse scroll is the exact inverse of the forward flight.
-      const scale = 1 / Math.max(.30, 1 + .60 * dz);
-      const x = item.lane[0] * laneX * scale;
-      const y = item.lane[1] * laneY * scale;
+      // Approach in perspective, then move beyond the corresponding screen edge.
+      // Only the travel axis changes: vertical lanes go directly up/down,
+      // horizontal lanes go directly left/right. No path reverses or crosses the viewer.
+      const scale = dz >= 0 ? 1 / (1 + .60 * ahead) : 1 + .60 * behind;
+      const [ax, ay] = item.lane.anchor;
+      const [dx, dy] = item.lane.direction;
+      const focusX = ax * laneX, focusY = ay * laneY;
+      const travelX = dz >= 0 ? (scale - 1) * Math.abs(focusX) : behind * .60 * Math.abs(focusX) + behind * behind * W * .65;
+      const travelY = dz >= 0 ? (scale - 1) * Math.abs(focusY) : behind * .60 * Math.abs(focusY) + behind * behind * H * .95;
+      const x = focusX + dx * travelX;
+      const y = focusY + dy * travelY;
       // The centered opening card passes the lens itself, so clear it before it obscures the field.
       const exitFade = item.type === "intro" ? clamp(1 - behind / .48) : clamp(1 - Math.max(0, behind - .24) / .88);
       const opacity = exitFade * clamp(1 - Math.max(0, ahead - .9) / 7.1);
