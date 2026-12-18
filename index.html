@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/home.css">
-  <link rel="stylesheet" href="css/fly.css">
+  <link rel="stylesheet" href="css/time-teaser.css">
 </head>
 <body class="club home">
   <header class="club-header">
@@ -21,24 +21,30 @@
   <main>
     <h1 class="unseen">The Dino Field Club</h1>
 
-    <!-- A still scene from the Time machine, leading to it -->
-    <section class="fly bleed" id="fly" data-teaser aria-labelledby="fly-title">
-      <div class="fly-stage" id="fly-stage">
-        <canvas id="fly-ground" aria-hidden="true"></canvas>
-        <canvas id="fly-meteor" aria-hidden="true"></canvas>
-        <div class="fly-world" id="fly-world"></div>
-        <div class="fly-flash" id="fly-flash"></div>
-        <div class="fly-rail" id="fly-rail" aria-hidden="true"></div>
-        <div class="fly-year" aria-hidden="true"><div class="num" id="fly-year">252</div><div class="unit">million years ago</div><div class="per" id="fly-per">Triassic</div></div>
-        <div class="fly-start" id="fly-start">
-          <h2 id="fly-title">Fly through time</h2>
-          <p>186 million years of dinosaurs, from the very first to the asteroid. Meet all 20 as they come out of the distance.</p>
-          <a class="button" href="timemachine.html">Start the time machine →</a>
-        </div>
-        <div class="fly-end" id="fly-end" hidden></div>
-        <form class="fly-tune" id="fly-tune" hidden></form>
+    <section class="time-teaser bleed" aria-labelledby="teaser-title">
+      <div class="time-teaser-copy">
+        <h2 id="teaser-title">Fly through deep time.</h2>
+        <p>Travel 186 million years, meet the dinosaurs, and discover the moments that changed their world.</p>
+        <a class="time-teaser-cta" href="timemachine.html">Enter the Time Machine</a>
       </div>
-      <div class="fly-list" hidden><div id="fly-list-grid"></div></div>
+      <div class="time-teaser-demo is-playing" id="time-teaser-demo" aria-hidden="true">
+        <div class="time-teaser-field">
+          <div class="time-teaser-card is-far" style="--accent:var(--moss)">
+            <div class="time-teaser-art"><i></i><img src="images/hero/brachiosaurus.webp" alt=""></div><div class="time-teaser-caption"><small>154–150 MA</small><strong>Brachiosaurus</strong></div>
+          </div>
+          <div class="time-teaser-card is-top" style="--accent:var(--amber)">
+            <div class="time-teaser-art"><i></i><img src="images/hero/triceratops.webp" alt=""></div><div class="time-teaser-caption"><small>68–66 MA</small><strong>Triceratops</strong></div>
+          </div>
+          <div class="time-teaser-card is-incoming" style="--accent:var(--amber)">
+            <div class="time-teaser-art"><i></i><img src="images/hero/ankylosaurus.webp" alt=""></div><div class="time-teaser-caption"><small>68–66 MA</small><strong>Ankylosaurus</strong></div>
+          </div>
+          <div class="time-teaser-card is-outgoing" style="--accent:var(--clay)">
+            <div class="time-teaser-art"><i></i><img src="images/hero/herrerasaurus.webp" alt=""></div><div class="time-teaser-caption"><small>231–229 MA</small><strong>Herrerasaurus</strong></div>
+          </div>
+        </div>
+        <div class="time-teaser-track"><span>252 Ma</span><i></i><span>66 Ma</span></div>
+      </div>
+      <button type="button" class="time-teaser-replay" id="time-teaser-replay">Replay preview</button>
     </section>
 
     <section class="dig bleed" id="dig" aria-labelledby="dig-title">
@@ -94,7 +100,7 @@
   <script src="js/silhouettes.js"></script>
   <script src="js/common.js"></script>
   <script src="js/size.js"></script>
-  <script src="js/fly.js"></script>
+  <script src="js/time-teaser.js"></script>
   <script src="js/home.js"></script>
   <script src="js/bones.js"></script>
 </body>
