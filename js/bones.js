@@ -159,7 +159,7 @@ function fly() {
 function moveBrush(e) {
   const r = site.getBoundingClientRect(), b = $("dig-brush"), lean = last && !calm ? Math.sin(performance.now() / 60) * 7 : 0;
   // The tip of the bristles sits under the pointer.
-  b.style.transform = `translate(${e.clientX - r.left - site.clientLeft - b.clientWidth * .07}px, ${e.clientY - r.top - site.clientTop - b.clientHeight * .935}px) rotate(${lean}deg)`;
+  b.style.transform = `translate(${e.clientX - r.left - site.clientLeft - b.clientWidth * .145}px, ${e.clientY - r.top - site.clientTop - b.clientHeight * .845}px) rotate(${lean}deg)`;
 }
 dirt.addEventListener("pointerdown", e => {
   if (over || e.button) return;
