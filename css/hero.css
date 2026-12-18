@@ -22,23 +22,39 @@ html:has(.club) { background: #ebebe1; }
 .club-word span { padding-right: .32em; }
 @keyframes club-word { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .club-word div { animation: none; } }
-/* Plants of the dinosaur's time, leaning in from the sides (behind the dinosaur, in front of the big word) */
-.club-plant { background: var(--tint); -webkit-mask: 0 0 / 100% 100%; mask: 0 0 / 100% 100%; }
-/* The right-hand plant is measured from the browser's right edge (--r), so its stem always starts off the page. */
-.club-art > .club-plant-1 { --r: -118; --y: 53; --w: 350; --h: 656; left: auto; right: calc(var(--u) * var(--r)); rotate: -140deg; }
-.club-art > .club-plant-1.is-seedfern { --r: -73; --y: 81; --w: 290; --h: 544; rotate: -158deg; }
-.club-art > .club-plant-1.is-palm { --r: -62; --y: 52; --w: 440; --h: 587; rotate: -135deg; }
-.club-plant-2 { --x: -62; --y: 760; --w: 340; --h: 691; rotate: 5deg; }
-.club-plant-2.is-flower { --x: -80; rotate: 8deg; }
-.is-cycad { -webkit-mask-image: url("../images/hero/plant-cycad.svg"); mask-image: url("../images/hero/plant-cycad.svg"); }
-.is-horsetail { -webkit-mask-image: url("../images/hero/plant-horsetail.svg"); mask-image: url("../images/hero/plant-horsetail.svg"); }
-.is-ginkgo { -webkit-mask-image: url("../images/hero/plant-ginkgo.svg"); mask-image: url("../images/hero/plant-ginkgo.svg"); }
-.is-fern { -webkit-mask-image: url("../images/hero/plant-fern.svg"); mask-image: url("../images/hero/plant-fern.svg"); }
-.is-seedfern { -webkit-mask-image: url("../images/hero/plant-seedfern.svg"); mask-image: url("../images/hero/plant-seedfern.svg"); }
-.is-conifer { -webkit-mask-image: url("../images/hero/plant-conifer.svg"); mask-image: url("../images/hero/plant-conifer.svg"); }
-.is-palm { -webkit-mask-image: url("../images/hero/plant-palm.svg"); mask-image: url("../images/hero/plant-palm.svg"); }
-.is-flower { -webkit-mask-image: url("../images/hero/plant-flower.svg"); mask-image: url("../images/hero/plant-flower.svg"); }
-.club-plant.is-painted { background: none; -webkit-mask: none; mask: none; object-fit: contain; object-position: 50% 100%; max-width: none; }
+/* Natural foreground foliage frames the animal; stems and plant bases continue beyond the viewport. */
+.club-art > .club-plant.is-painted {
+  background: none; -webkit-mask: none; mask: none;
+  object-fit: contain; max-width: none; height: auto;
+  pointer-events: none;
+}
+.club-art > .club-plant-1.is-painted {
+  width: calc(var(--u) * 450);
+  left: auto; right: calc(var(--u) * -62);
+  top: calc(var(--u) * -32);
+}
+.club-art > .club-plant-1.is-seedfern,
+.club-art > .club-plant-1.is-cycad {
+  width: calc(var(--u) * 390);
+  right: calc(var(--u) * -52);
+  top: calc(var(--u) * -66);
+}
+/* Show only a partial crown or the tops of the stems, never the trunk or roots. */
+.club-art > .club-plant-2.is-painted {
+  width: calc(var(--u) * 440);
+  left: calc(var(--u) * -152);
+  top: auto; bottom: calc(var(--u) * -350);
+}
+.club-art > .club-plant-2.is-flower {
+  width: calc(var(--u) * 420);
+  left: calc(var(--u) * -152);
+  bottom: calc(var(--u) * -280);
+}
+.club-art > .club-plant-2.is-horsetail {
+  width: calc(var(--u) * 310);
+  left: calc(var(--u) * -102);
+  bottom: calc(var(--u) * -260);
+}
 .club-shape { --x: 130; --y: 520; --w: 1180; --h: 850; }
 .club-shape svg { width: 100%; height: 100%; display: block; }
 .club-crown { --x: 352; --y: 306; --w: 128.93; --h: 77.5; background: var(--tint); -webkit-mask: url("../images/hero/crown.svg") 0 0 / 100% 100%; mask: url("../images/hero/crown.svg") 0 0 / 100% 100%; }
@@ -105,11 +121,9 @@ a.club-fact:hover p { text-decoration: underline; text-decoration-thickness: 2px
   .club-name { margin-top: 8px; font-size: min(60px, calc((100vw - 40px) / var(--len) / .6)); white-space: normal; }
   .club-say { margin-top: 10px; gap: 10px; min-height: 34px; font-size: 19px; }
   .club-meaning { margin-top: 12px; text-align: left; font-size: 24px; line-height: 1.1; }
-  .club-art > .club-plant-1 { --r: -74; --y: 264; --w: 300; --h: 562; }
-  .club-art > .club-plant-1.is-seedfern { --r: -74; --y: 264; --w: 300; --h: 562; rotate: -140deg; }
-  .club-art > .club-plant-1.is-palm { --r: -60; --y: 254; --w: 380; --h: 507; }
-  .club-plant-2 { --x: 35; --y: 820; --w: 300; --h: 609; }
-  .club-plant-2.is-flower { --x: 20; }
+  .club-art > .club-plant-1.is-painted { width: calc(var(--u) * 400); right: calc(var(--u) * -72); top: calc(var(--u) * -30); }
+  .club-art > .club-plant-1.is-cycad, .club-art > .club-plant-1.is-seedfern { width: calc(var(--u) * 345); top: calc(var(--u) * -52); }
+  .club-art > .club-plant-2.is-painted { left: calc(var(--u) * -100); }
   .club-facts { margin-top: 0; border-top-width: 6px; }
   .club-row { width: auto; margin: 0 var(--edge); padding: 22px 0; grid-template-columns: auto auto; justify-content: start; gap: 22px 40px; }
   .club-fact h2 { margin-bottom: 6px; }

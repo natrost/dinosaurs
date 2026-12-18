@@ -196,7 +196,9 @@ function renderTimeline(el, dinos, opts = {}) {
 const PLANTS = { triassic: ["cycad", "horsetail"], jurassic: ["ginkgo", "fern"], cretaceous: ["palm", "flower"] };
 // Each kind is drawn with the closest painted plant (images/flora). The kind still sets where it sits and how it leans.
 const PAINTED_PLANT = { seedfern: "dicroidium", horsetail: "horsetail", cycad: "williamsonia", fern: "tree-fern", ginkgo: "araucaria", conifer: "araucaria", palm: "araucaria", flower: "magnolia" };
-const plantsHTML = list => list.map((x, n) => `<img class="club-plant club-plant-${n + 1} is-${x} is-painted" src="images/flora/${PAINTED_PLANT[x]}.webp" alt="" decoding="async">`).join("");
+// Use individual overhanging branches above, and crop the foreground growth below.
+const TOP_BRANCH = { seedfern: "seedfern-branch", cycad: "cycad-fronds", fern: "cycad-fronds", horsetail: "seedfern-branch", ginkgo: "conifer-branch", conifer: "conifer-branch", palm: "conifer-branch", flower: "seedfern-branch" };
+const plantsHTML = list => list.map((x, n) => `<img class="club-plant club-plant-${n + 1} is-${x} is-painted" src="images/flora/${n === 0 ? TOP_BRANCH[x] : PAINTED_PLANT[x]}.webp" alt="" decoding="async">`).join("");
 
 // ── Dinosaur art ─────────────────────────────────────────────
 // The big picture at the top of a dinosaur page. The homepage uses it too.
