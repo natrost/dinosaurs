@@ -5,17 +5,21 @@ const DIGS = ["coelophysis", "eoraptor", "herrerasaurus", "dilophosaurus", "steg
 const DONE = .86; // how much of the skeleton has to show
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const site = $("dig-site"), bones = $("dig-bones"), dirt = $("dig-dirt"), dust = $("dig-dust");
-const W = 1600, H = Math.round(W * site.clientHeight / site.clientWidth); // phones get a squarer dig
+const W = 1600;
+const canvasHeight = () => Math.max(1, Math.round(W * site.clientHeight / Math.max(1, site.clientWidth)));
+let H = canvasHeight(); // phones get a squarer dig
 for (const c of [bones, dirt]) { c.width = W; c.height = H; }
 dust.width = W / 2; dust.height = H / 2;
 const B = bones.getContext("2d"), D = dirt.getContext("2d", { willReadFrequently: false }), P = dust.getContext("2d");
 // A small copy, for measuring how much of the skeleton shows.
-const SW = 160, SH = Math.round(SW * H / W), small = document.createElement("canvas"), sm = small.getContext("2d", { willReadFrequently: true });
+const SW = 160;
+let SH = Math.max(1, Math.round(SW * H / W));
+const small = document.createElement("canvas"), sm = small.getContext("2d", { willReadFrequently: true });
 small.width = SW; small.height = SH;
 let found = [];
 try { found = JSON.parse(localStorage.getItem("dino-dig")) || []; } catch {}
-found = found.filter(id => DIGS.includes(id));
-let now = null, mask = [], total = 1, ready = false, over = false, shown = 0, generation = 0;
+found = Array.isArray(found) ? found.filter(id => DIGS.includes(id)) : [];
+let now = null, mask = [], total = 1, ready = false, over = false, shown = 0, generation = 0, failed = false, resizeTimer;
 
 // The same random numbers each time, so a dig looks the same if it's redrawn.
 const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -42,8 +46,9 @@ function drawRock(rnd) {
 }
 function drawDirt(rnd) { cover(D, dirtImg, rnd, "#887665"); }
 
-function start(id) {
-  now = id; ready = false; over = false; shown = 0;
+function start(id, restoreFound = false, resized = false) {
+  now = id; ready = false; over = false; shown = 0; failed = false;
+  $("dig-all").textContent = "Dust it all off";
   const round = ++generation, rnd = dice(DIGS.indexOf(id) * 977 + 131), img = new Image();
   site.classList.add("is-loading");
   site.classList.remove("is-brushing", "is-hover");
@@ -54,9 +59,21 @@ function start(id) {
   site.classList.remove("is-found"); $("dig-found").hidden = true; $("dig-all").hidden = false;
   $("dig-all").disabled = true;
   meter();
-  $("dig-status").textContent = "Start brushing";
-  img.onload = () => {
+  $("dig-status").textContent = resized ? "Screen changed — brush again" : "Start brushing";
+  const fail = () => {
     if (round !== generation) return;
+    failed = true;
+    ready = false;
+    site.classList.remove("is-loading");
+    $("dig-status").textContent = "Fossil unavailable. Try another.";
+    $("dig-all").textContent = "Try another dig";
+    $("dig-all").disabled = false;
+  };
+  const timeout = setTimeout(fail, 15000);
+  img.onerror = () => { clearTimeout(timeout); fail(); };
+  img.onload = () => {
+    clearTimeout(timeout);
+    if (round !== generation || failed) return;
     const tall = H > W * .8, w = W * (tall ? .9 : .7), h = w * img.height / img.width, k = Math.min(1, H * (tall ? .84 : .62) / h), turn = tall ? -.5 + rnd() * .16 : (rnd() - .5) * .14;
     const place = c => { c.translate(c.canvas.width * (tall ? .5 : .56), c.canvas.height * (tall ? .55 : .58)); c.scale(c.canvas.width / W, c.canvas.width / W); c.rotate(turn); c.drawImage(img, -w * k / 2, -h * k / 2, w * k, h * k); };
     B.save(); B.shadowColor = "rgba(0,0,0,.7)"; B.shadowBlur = 16; B.shadowOffsetY = 7; place(B); B.restore();
@@ -66,6 +83,7 @@ function start(id) {
     for (let i = 0; i < SW * SH; i++) if (px[i * 4 + 3] > 90) mask.push(i);
     total = mask.length || 1; ready = true;
     site.classList.remove("is-loading"); $("dig-all").disabled = false;
+    if (restoreFound) reveal();
   };
   img.src = `images/bones/${id}.webp`;
 }
@@ -185,8 +203,26 @@ const lift = () => { if (last) { last = null; measure(); } site.classList.remove
 for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) dirt.addEventListener(t, lift);
 dirt.addEventListener("pointerleave", () => site.classList.remove("is-hover"));
 
-$("dig-all").addEventListener("click", () => { reveal(); $("dig-go").focus({ preventScroll: true }); });
+$("dig-all").addEventListener("click", () => {
+  if (failed) { next(); return; }
+  reveal(); $("dig-go").focus({ preventScroll: true });
+});
 $("dig-next").addEventListener("click", () => { next(); $("dig-all").focus({ preventScroll: true }); });
+function resizeDig() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const h = canvasHeight();
+    if (Math.abs(h - H) / H < .05) return;
+    const wasFound = over, id = now;
+    H = h; SH = Math.max(1, Math.round(SW * H / W));
+    bones.height = dirt.height = H;
+    dust.height = Math.max(1, Math.round(H / 2));
+    small.height = SH;
+    if (id) start(id, wasFound, !wasFound);
+  }, 200);
+}
+if (typeof ResizeObserver !== "undefined") new ResizeObserver(resizeDig).observe(site);
+else addEventListener("resize", resizeDig);
 showCase();
 TEX.then(d => { dirtImg = d; next(); });
 }

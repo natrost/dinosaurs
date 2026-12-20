@@ -56,7 +56,12 @@ function kinship(x, y) {
 function renderScene() {
   const kidM = getKidInches() * 0.0254;
   const size = (d, color) => {
-    const art = silhouetteOf(d, color);
+    // Use the existing species-specific side art as an alpha silhouette when no vector is available.
+    let art = silhouetteOf(d, color);
+    if (!art.real && SIZE_ART[d.id]) {
+      const ref = SIZE_ART[d.id], h = ref.h / ref.w * 100, mask = "compare-mask-" + d.id;
+      art = { real: true, h, span: ref.span, shape: `<defs><mask id="${mask}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="${h}" style="mask-type:alpha"><image href="${ref.src}" width="100" height="${h}" preserveAspectRatio="none"/></mask></defs><rect width="100" height="${h}" fill="${color}" mask="url(#${mask})"/>` };
+    }
     const w = d.lengthM * art.span;
     return { art, w, h: (art.h * w) / 100 };
   };
@@ -123,7 +128,7 @@ function render() {
   const met = meeting(a, b);
   document.getElementById("headline").textContent = versus(a, b, "lengthM", "longer");
   document.getElementById("met").innerHTML = `<strong>${met.title}</strong>${met.text}`;
-  const placeholder = [a, b].filter(d => !SILHOUETTES[d.id]).map(d => d.name);
+  const placeholder = [a, b].filter(d => !SILHOUETTES[d.id] && !SIZE_ART[d.id]).map(d => d.name);
   document.getElementById("scene-note").textContent = "Drawn to the same scale. Length is measured along the body." +
     (placeholder.length ? ` ${placeholder.join(" and ")}'s shape is a placeholder.` : "");
 

@@ -39,10 +39,12 @@ function personSVG(x, ground, heightM, cls) {
   return `<image class="${cls}" href="images/size/${file}.webp" x="${x}" y="${ground - heightM}" width="${width}" height="${heightM}" preserveAspectRatio="none"/>`;
 }
 
-function getKidInches() {
+let kidHeight = 48;
+try {
   const saved = Number(localStorage.getItem("dino-kid-height-in"));
-  return saved > 0 ? saved : 48;
-}
+  if (Number.isInteger(saved) && saved >= 24 && saved <= 90) kidHeight = saved;
+} catch {}
+function getKidInches() { return kidHeight; }
 
 function fmtHeight(m) {
   const inches = Math.round(m * 39.37);
@@ -54,8 +56,9 @@ function heightFormHTML() {
   return `
     <form class="height-form" onsubmit="return false">
       How tall are you?
-      <input id="ft" type="number" min="2" max="7" value="${Math.floor(inches / 12)}" aria-label="Your height, feet"> ft
-      <input id="in" type="number" min="0" max="11" value="${inches % 12}" aria-label="Your height, inches"> in
+      <input id="ft" type="number" min="2" max="7" step="1" required value="${Math.floor(inches / 12)}" aria-label="Your height, feet"> ft
+      <input id="in" type="number" min="0" max="11" step="1" required value="${inches % 12}" aria-label="Your height, inches"> in
+      <span id="height-error" class="small" role="status" hidden>Enter a height from 2 ft to 7 ft 6 in, using whole numbers.</span>
     </form>`;
 }
 
@@ -63,11 +66,16 @@ function heightFormHTML() {
 function startHeightForm(onChange) {
   const ft = document.getElementById("ft"), inch = document.getElementById("in");
   const update = () => {
-    const total = (Number(ft.value) || 0) * 12 + (Number(inch.value) || 0);
-    if (total >= 24 && total <= 90) {
-      localStorage.setItem("dino-kid-height-in", String(total));
-      onChange();
-    }
+    const f = Number(ft.value), n = Number(inch.value), total = f * 12 + n;
+    const valid = ft.value !== "" && inch.value !== "" && Number.isInteger(f) && Number.isInteger(n) && f >= 2 && f <= 7 && n >= 0 && n <= 11 && total <= 90;
+    const error = document.getElementById("height-error");
+    error.hidden = valid;
+    ft.setAttribute("aria-invalid", String(!valid));
+    inch.setAttribute("aria-invalid", String(!valid));
+    if (!valid) return;
+    kidHeight = total;
+    try { localStorage.setItem("dino-kid-height-in", String(total)); } catch {}
+    onChange();
   };
   ft.addEventListener("input", update);
   inch.addEventListener("input", update);
