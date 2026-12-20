@@ -123,8 +123,8 @@ a.tl-row:hover .tl-label { text-decoration: underline; }
 .size-legend { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 20px 0; }
 .key { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
 .key-adult { background: #777; }
-.key-kid { background: #1d7a74; }
-.key-bus { background: #fff; outline: 1px dashed var(--ink); }
+.key-kid { background: #000; }
+.key-bus { background: #e9a522; }
 .height-form { margin-bottom: 14px; }
 .height-form input { font: inherit; width: 3.6em; padding: 6px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: inherit; margin-left: 6px; }
 

@@ -27,20 +27,15 @@ function renderSize(d) {
   const H = (art.h * W) / 100;
   const showBus = L >= 4;
 
-  const adultW = 0.3 * ADULT_M, kidW = 0.3 * kidM;
+  const adultW = PERSON_RATIO.adult * ADULT_M, kidW = PERSON_RATIO.kid * kidM;
   const xAdult = 0.2;
   const xKid = xAdult + adultW + 0.25;
   const xDino = xKid + kidW + Math.max(0.5, L * 0.05);
   const width = xDino + Math.max(W, showBus ? BUS_M.length : 0) + 0.3;
-  const height = Math.max(H, ADULT_M, showBus ? BUS_M.height : 0) * 1.12;
+  const height = Math.max(H, ADULT_M, kidM, showBus ? BUS_M.height : 0) * 1.12;
   const ground = height;
 
-  const bus = showBus ? `
-    <g class="bus">
-      <rect x="${xDino}" y="${ground - BUS_M.height}" width="${BUS_M.length}" height="${BUS_M.height - 0.45}" rx="0.3"/>
-      <circle cx="${xDino + 2.2}" cy="${ground - 0.45}" r="0.45"/>
-      <circle cx="${xDino + BUS_M.length - 2.2}" cy="${ground - 0.45}" r="0.45"/>
-    </g>` : "";
+  const bus = showBus ? `<image class="bus" href="images/size/school-bus.webp" x="${xDino}" y="${ground - BUS_M.height}" width="${BUS_M.length}" height="${BUS_M.height}" preserveAspectRatio="none" opacity="0.65"/>` : "";
 
   document.getElementById("size-scene").innerHTML = `
     <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${d.name} compared with a grown-up, you${showBus ? " and a school bus" : ""}">

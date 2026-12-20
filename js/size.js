@@ -1,5 +1,5 @@
 // People for the size charts, and the "How tall are you?" box.
-const PERSON_PATH = "M0.06,0.2 L0.24,0.2 Q0.27,0.2 0.27,0.24 L0.27,0.52 L0.23,0.52 L0.22,1 L0.16,1 L0.15,0.6 L0.14,1 L0.08,1 L0.07,0.52 L0.03,0.52 L0.03,0.24 Q0.03,0.2 0.06,0.2 Z";
+const PERSON_RATIO = { adult: 204 / 640, kid: 114 / 371 };
 const ADULT_M = 1.75;
 const BUS_M = { length: 12, height: 3.2 };
 
@@ -34,8 +34,9 @@ function sizeArt(d, color) {
 }
 
 function personSVG(x, ground, heightM, cls) {
-  return `<g class="${cls}" transform="translate(${x} ${ground - heightM}) scale(${heightM})">
-    <circle cx="0.15" cy="0.09" r="0.085"/><path d="${PERSON_PATH}"/></g>`;
+  const width = PERSON_RATIO[cls] * heightM;
+  const file = cls === "adult" ? "adult" : "child";
+  return `<image class="${cls}" href="images/size/${file}.webp" x="${x}" y="${ground - heightM}" width="${width}" height="${heightM}" preserveAspectRatio="none"/>`;
 }
 
 function getKidInches() {

@@ -62,7 +62,7 @@ function renderScene() {
   };
   const A = size(a, "var(--a)"), B = size(b, "var(--b)");
   const gap = Math.max(0.3, Math.max(A.w, B.w) * 0.03);
-  const adultW = 0.3 * ADULT_M, kidW = 0.3 * kidM;
+  const adultW = PERSON_RATIO.adult * ADULT_M, kidW = PERSON_RATIO.kid * kidM;
 
   const xA = 0.2;
   const xAdult = xA + A.w + gap;
