@@ -10,6 +10,28 @@ assert.equal(await page.locator('.club-nav').getAttribute('aria-label'),'Main na
 const currentPath=path.split('?')[0];
 if(['index.html','dinos.html','timemachine.html','globe.html','compare.html'].includes(currentPath))assert.equal(await page.locator('.club-nav [aria-current="page"]').getAttribute('href'),currentPath);
 if(currentPath==='dino.html')assert.equal(await page.locator('.club-nav [data-section-active="true"]').getAttribute('href'),'dinos.html');
+const current=page.locator('.club-nav a[aria-current="page"], .club-nav a[data-section-active="true"]');
+if(await current.count() && await current.isVisible()){
+  assert.equal(await current.evaluate(e=>new DOMMatrix(getComputedStyle(e,'::after').transform).a),1);
+}
+if(path==='index.html' && viewport.width===1440){
+  const link=page.locator('.club-nav a[href="dinos.html"]');
+  const line=()=>link.evaluate(e=>{const cs=getComputedStyle(e,'::after');return {scale:new DOMMatrix(cs.transform).a,origin:parseFloat(cs.transformOrigin),width:e.offsetWidth};});
+  assert.equal((await line()).scale,0);
+  assert.ok(Math.abs((await line()).origin-(await line()).width)<2);
+  await link.hover();
+  await page.waitForTimeout(300);
+  assert.equal((await line()).scale,1);
+  assert.equal((await line()).origin,0);
+  await page.mouse.move(0,0);
+  assert.ok(Math.abs((await line()).origin-(await line()).width)<2);
+  await page.waitForTimeout(300);
+  assert.equal((await line()).scale,0);
+  assert.equal(await current.evaluate(e=>new DOMMatrix(getComputedStyle(e,'::after').transform).a),1);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await link.evaluate(e=>getComputedStyle(e,'::after').transitionDuration),'0s');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+}
 await skip.focus();
 assert.equal(await skip.evaluate(el=>document.activeElement===el),true);
 await page.keyboard.press('Enter');
