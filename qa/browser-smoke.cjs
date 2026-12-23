@@ -46,16 +46,16 @@ const browser=await engine.launch();const context=await browser.newContext({view
   assert.equal(await found.isVisible(),false);
 }
 if(path==='timemachine.html'){
-  const range=page.locator('#range');
+  const range=page.locator('#time-range');
   await range.waitFor({state:'visible'});
   await range.evaluate(e=>{e.value='100';e.dispatchEvent(new Event('input',{bubbles:true}));});
-  await page.waitForFunction(()=>Math.abs(Number(document.getElementById('year').textContent)-100)<=1);
-  assert.equal(await page.locator('#period').textContent(),'Cretaceous');
+  await page.waitForFunction(()=>Math.abs(Number(document.getElementById('time-year').textContent)-100)<=1);
+  assert.equal(await page.locator('#time-period').textContent(),'Cretaceous');
   assert.equal(await page.locator('.tc-slot:not([aria-hidden="true"])').count(),1);
-  const initial=await page.locator('#current').textContent();
-  await page.locator('#next').click();
-  await page.waitForFunction(old=>document.getElementById('current').textContent!==old,initial);
+  const initial=await page.locator('#time-current').textContent();
+  await page.locator('#time-next').click();
+  await page.waitForFunction(old=>document.getElementById('time-current').textContent!==old,initial);
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.waitForFunction(()=>matchMedia('(prefers-reduced-motion: reduce)').matches && document.querySelectorAll('#list-grid .tc-card').length>=20 && !document.querySelector('.tc-slot'));
-  assert.equal(await page.locator('#list-grid').isVisible(),true);
+  await page.waitForFunction(()=>matchMedia('(prefers-reduced-motion: reduce)').matches && document.querySelectorAll('#time-list-grid .tc-card').length>=20 && !document.querySelector('.tc-slot'));
+  assert.equal(await page.locator('#time-list-grid').isVisible(),true);
 }if(path==='color.html'){await page.locator('#auto').click();await page.locator('#wipe').click();}assert.deepEqual(errors,[]);console.log('PASS',engine.name(),viewport.width,path);}catch(e){failures++;console.log('FAIL',engine.name(),viewport.width,path,e.message,errors);}finally{await page.close()}}await browser.close()}process.exitCode=failures?1:0})().catch(e=>{console.error(e);process.exitCode=1});
