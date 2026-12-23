@@ -42,6 +42,24 @@ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=inner
   const cards=page.locator('#list .card');
   const filter=(group,value)=>page.locator('[data-group='+group+'][data-value='+value+']');
   assert.equal(await cards.count(),20);
+  if(viewport.width===1440){
+    const first=cards.first();
+    const state=()=>first.evaluate(card=>{const h=card.querySelector('h3'),line=getComputedStyle(h,'::after'),art=card.querySelector('.card-pic img, .card-pic .silhouette');const scale=v=>v==='none'?1:new DOMMatrix(v).a;return {card:scale(getComputedStyle(card).transform),art:scale(getComputedStyle(art).transform),line:scale(line.transform),origin:parseFloat(line.transformOrigin),width:h.offsetWidth};});
+    const idle=await state();assert.equal(idle.card,1);assert.equal(idle.line,0);
+    await first.hover();
+    await page.waitForTimeout(550);
+    const over=await state();assert.ok(Math.abs(over.card-1.06)<.001);assert.equal(over.art,1);assert.equal(over.line,1);assert.equal(over.origin,0);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'card hover overflow');
+    await page.mouse.move(0,0);
+    const exit=await state();assert.ok(Math.abs(exit.origin-exit.width)<2);
+    await page.waitForTimeout(550);
+    const off=await state();assert.equal(off.card,1);assert.equal(off.line,0);
+    await first.focus();await page.waitForTimeout(550);
+    assert.ok((await state()).line===1 || !(await first.evaluate(e=>e.matches(':focus-visible'))));
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await first.hover();assert.equal((await state()).card,1);
+    await page.mouse.move(0,0);await first.evaluate(e=>e.blur());await page.emulateMedia({reducedMotion:'no-preference'});
+  }
   await filter('when','jurassic').click();
   assert.ok(page.url().includes('when=jurassic'));
   assert.equal(await filter('when','jurassic').getAttribute('aria-pressed'),'true');
