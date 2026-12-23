@@ -27,4 +27,35 @@ const browser=await engine.launch();const context=await browser.newContext({view
   assert.equal(await cards.first().getAttribute('href'),'dino.html?id=argentinosaurus');
   await page.locator('#sort').selectOption('old');
   assert.ok(!page.url().includes('sort='));
-}if(path==='index.html'){await page.locator('#dig-all').waitFor();await page.locator('#dig-all').click({timeout:20000});await page.locator('#dig-found').waitFor({state:'visible'});assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('dino-dig')).length));}if(path==='color.html'){await page.locator('#auto').click();await page.locator('#wipe').click();}assert.deepEqual(errors,[]);console.log('PASS',engine.name(),viewport.width,path);}catch(e){failures++;console.log('FAIL',engine.name(),viewport.width,path,e.message,errors);}finally{await page.close()}}await browser.close()}process.exitCode=failures?1:0})().catch(e=>{console.error(e);process.exitCode=1});
+}if(path==='index.html'){
+  const all=page.locator('#dig-all'), found=page.locator('#dig-found');
+  await all.waitFor();await all.click({timeout:20000});
+  await found.waitFor({state:'visible'});
+  const name=await page.locator('#dig-name').textContent();
+  assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('dino-dig')).length));
+  await page.setViewportSize({width:viewport.height,height:viewport.width});
+  await page.waitForTimeout(700);
+  await found.waitFor({state:'visible'});
+  assert.equal(await page.locator('#dig-name').textContent(),name);
+  await page.setViewportSize(viewport);
+  await page.waitForTimeout(700);
+  await found.waitFor({state:'visible'});
+  await page.locator('#dig-next').click();
+  await all.waitFor({state:'visible'});
+  await page.waitForFunction(()=>!document.getElementById('dig-all').disabled);
+  assert.equal(await found.isVisible(),false);
+}
+if(path==='timemachine.html'){
+  const range=page.locator('#range');
+  await range.waitFor({state:'visible'});
+  await range.evaluate(e=>{e.value='100';e.dispatchEvent(new Event('input',{bubbles:true}));});
+  await page.waitForFunction(()=>Math.abs(Number(document.getElementById('year').textContent)-100)<=1);
+  assert.equal(await page.locator('#period').textContent(),'Cretaceous');
+  assert.equal(await page.locator('.tc-slot:not([aria-hidden="true"])').count(),1);
+  const initial=await page.locator('#current').textContent();
+  await page.locator('#next').click();
+  await page.waitForFunction(old=>document.getElementById('current').textContent!==old,initial);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForFunction(()=>matchMedia('(prefers-reduced-motion: reduce)').matches && document.querySelectorAll('#list-grid .tc-card').length>=20 && !document.querySelector('.tc-slot'));
+  assert.equal(await page.locator('#list-grid').isVisible(),true);
+}if(path==='color.html'){await page.locator('#auto').click();await page.locator('#wipe').click();}assert.deepEqual(errors,[]);console.log('PASS',engine.name(),viewport.width,path);}catch(e){failures++;console.log('FAIL',engine.name(),viewport.width,path,e.message,errors);}finally{await page.close()}}await browser.close()}process.exitCode=failures?1:0})().catch(e=>{console.error(e);process.exitCode=1});
