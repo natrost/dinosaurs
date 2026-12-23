@@ -2,7 +2,21 @@ const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const pages=['index.html','dinos.html','dino.html?id=tyrannosaurus','compare.html?a=dakotaraptor&b=argentinosaurus','timemachine.html','globe.html','color.html','credits.html'];
 (async()=>{let failures=0;for(const [engine,viewport] of [[chromium,{width:1440,height:900}],[webkit,{width:390,height:844}],[webkit,{width:820,height:1180}]]){
-const browser=await engine.launch();const context=await browser.newContext({viewport,hasTouch:viewport.width<1000,isMobile:viewport.width<1000});for(const path of pages){const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:8766')&&r.status()>=400)errors.push(r.status()+' '+r.url())});try{await page.goto('http://127.0.0.1:8766/'+path,{waitUntil:'domcontentloaded'});await page.waitForTimeout(900);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'horizontal overflow');if(path.startsWith('dino.html')||path.startsWith('compare.html')){await page.locator('#ft').fill('3');await page.locator('#in').fill('2');assert.equal(await page.evaluate(()=>localStorage.getItem('dino-kid-height-in')),'38');await page.locator('#in').fill('12');assert.equal(await page.locator('#in').getAttribute('aria-invalid'),'true');assert.equal(await page.evaluate(()=>localStorage.getItem('dino-kid-height-in')),'38');await page.locator('#in').fill('2');assert.ok(await page.locator('#size-scene svg').count());}if(path==='dinos.html'){
+const browser=await engine.launch();const context=await browser.newContext({viewport,hasTouch:viewport.width<1000,isMobile:viewport.width<1000});for(const path of pages){const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:8766')&&r.status()>=400)errors.push(r.status()+' '+r.url())});try{await page.goto('http://127.0.0.1:8766/'+path,{waitUntil:'domcontentloaded'});await page.waitForTimeout(900);
+const skip=page.locator('.skip-link');
+assert.equal(await skip.getAttribute('href'),'#page');
+assert.equal(await page.locator('main').getAttribute('tabindex'),'-1');
+assert.equal(await page.locator('.club-nav').getAttribute('aria-label'),'Main navigation');
+const currentPath=path.split('?')[0];
+if(['index.html','dinos.html','timemachine.html','globe.html','compare.html'].includes(currentPath))assert.equal(await page.locator('.club-nav [aria-current="page"]').getAttribute('href'),currentPath);
+if(currentPath==='dino.html')assert.equal(await page.locator('.club-nav [data-section-active="true"]').getAttribute('href'),'dinos.html');
+await skip.focus();
+assert.equal(await skip.evaluate(el=>document.activeElement===el),true);
+await page.keyboard.press('Enter');
+await page.waitForFunction(()=>location.hash==='#page');
+assert.equal(await page.evaluate(()=>document.activeElement.id),'page');
+await page.evaluate(()=>{history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)});
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'horizontal overflow');if(path.startsWith('dino.html')||path.startsWith('compare.html')){await page.locator('#ft').fill('3');await page.locator('#in').fill('2');assert.equal(await page.evaluate(()=>localStorage.getItem('dino-kid-height-in')),'38');await page.locator('#in').fill('12');assert.equal(await page.locator('#in').getAttribute('aria-invalid'),'true');assert.equal(await page.evaluate(()=>localStorage.getItem('dino-kid-height-in')),'38');await page.locator('#in').fill('2');assert.ok(await page.locator('#size-scene svg').count());}if(path==='dinos.html'){
   const cards=page.locator('#list .card');
   const filter=(group,value)=>page.locator('[data-group='+group+'][data-value='+value+']');
   assert.equal(await cards.count(),20);
