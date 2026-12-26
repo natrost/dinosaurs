@@ -26,13 +26,13 @@ html:has(.club) { background: #ebebe1; }
 .club-hero { --y0: 114; position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: calc(var(--u) * 1317); color: var(--black); overflow: clip; overflow-clip-margin: 0px; isolation: isolate; }
 .club-art { position: absolute; inset: 0; z-index: -1; }
 .club-art > * { position: absolute; left: calc(50% + var(--u) * (var(--x) - 720)); top: calc(var(--u) * (var(--y) - var(--y0))); width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
-.club-circle { --x: 324; --y: 392; --w: 792; --h: 792; border-radius: 50%; background: var(--tint); mix-blend-mode: multiply; }
-.club-word { --x: -147; --y: 479; --w: 1; --h: 600; font: 900 calc(var(--u) * 600)/1 var(--label); text-transform: uppercase; white-space: nowrap; color: #fff; }
-/* Two copies side by side: after moving by one copy, the loop starts again without a jump. */
-.club-word div { display: flex; width: max-content; animation: club-word var(--loop, 50s) linear infinite; will-change: transform; }
-.club-word span { padding-right: .32em; }
-@keyframes club-word { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .club-word div { animation: none; } }
+.club-circle, .club-word { --x: 324; --y: 392; --w: 792; --h: 792; }
+.club-circle { border-radius: 50%; background: var(--tint); mix-blend-mode: multiply; }
+.club-word { overflow: visible; pointer-events: none; }
+.club-word text { fill: #fff; font: 900 64px var(--label); }
+.club-word-spin { transform-box: view-box; transform-origin: 50% 50%; animation: club-word-orbit 70s linear infinite; }
+@keyframes club-word-orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .club-word-spin { animation: none; } }
 /* Natural foreground foliage frames the animal; stems and plant bases continue beyond the viewport. */
 .club-art > .club-plant.is-painted {
   background: none; -webkit-mask: none; mask: none;
