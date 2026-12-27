@@ -28,8 +28,15 @@ html:has(.club) { background: #ebebe1; }
 .club-art > * { position: absolute; left: calc(50% + var(--u) * (var(--x) - 720)); top: calc(var(--u) * (var(--y) - var(--y0))); width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
 .club-circle, .club-word { --x: 324; --y: 392; --w: 792; --h: 792; }
 .club-circle { border-radius: 50%; background: var(--tint); mix-blend-mode: multiply; }
-.club-word { overflow: visible; pointer-events: none; }
-.club-word text { fill: #fff; font: 900 64px var(--label); }
+.club-art > .club-word {
+  /* The text baseline sits one rem beyond the circle, at every viewport size. */
+  left: calc(50% + var(--u) * (var(--x) - 720) - 1rem);
+  top: calc(var(--u) * (var(--y) - var(--y0)) - 1rem);
+  width: calc(var(--u) * var(--w) + 2rem);
+  height: calc(var(--u) * var(--h) + 2rem);
+  overflow: visible; pointer-events: none; mix-blend-mode: multiply;
+}
+.club-word text { fill: var(--tint); font: 900 64px var(--label); }
 .club-word-spin { transform-box: view-box; transform-origin: 50% 50%; animation: club-word-orbit 70s linear infinite; }
 @keyframes club-word-orbit { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .club-word-spin { animation: none; } }

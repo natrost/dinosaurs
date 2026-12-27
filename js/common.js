@@ -240,13 +240,13 @@ function heroArtHTML(d) {
   const art = HERO_ART[d.id];
   // Repeat the name around a circular baseline, with roughly consistent letter proportions.
   const name = d.name.toUpperCase();
-  const repeats = Math.max(2, Math.round(2167 / (name.length * 43 + 115)));
+  const repeats = Math.max(2, Math.round(2488 / (name.length * 43 + 115)));
   const ring = (name + "  •  ").repeat(repeats);
   return `
     <div class="club-circle"></div>
     <svg class="club-word" viewBox="0 0 792 792" aria-hidden="true" focusable="false">
-      <defs><path id="club-name-ring" d="M396 51 A345 345 0 1 1 396 741 A345 345 0 1 1 396 51"/></defs>
-      <g class="club-word-spin"><text textLength="2150" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><textPath href="#club-name-ring">${ring}</textPath></text></g>
+      <defs><path id="club-name-ring" d="M396 0 A396 396 0 1 1 396 792 A396 396 0 1 1 396 0"/></defs>
+      <g class="club-word-spin"><text textLength="2470" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><textPath href="#club-name-ring">${ring}</textPath></text></g>
     </svg>
     ${plantsHTML(plantsOf(d))}
     ${art
