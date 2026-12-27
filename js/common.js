@@ -238,15 +238,16 @@ const plantsOf = d => OWN_PLANTS[d.id] || PLANTS[periodOf(d).id];
 
 function heroArtHTML(d) {
   const art = HERO_ART[d.id];
-  // Repeat the name around a circular baseline, with roughly consistent letter proportions.
+  // Two opposing names, with natural letter proportions and open space between.
   const name = d.name.toUpperCase();
-  const repeats = Math.max(2, Math.round(2488 / (name.length * 43 + 115)));
-  const ring = (name + "  •  ").repeat(repeats);
   return `
     <div class="club-circle"></div>
     <svg class="club-word" viewBox="0 0 792 792" aria-hidden="true" focusable="false">
       <defs><path id="club-name-ring" d="M396 0 A396 396 0 1 1 396 792 A396 396 0 1 1 396 0"/></defs>
-      <g class="club-word-spin"><text textLength="2470" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><textPath href="#club-name-ring">${ring}</textPath></text></g>
+      <g class="club-word-spin">
+        <text text-anchor="middle"><textPath href="#club-name-ring" startOffset="25%">${name}</textPath></text>
+        <text text-anchor="middle"><textPath href="#club-name-ring" startOffset="75%">${name}</textPath></text>
+      </g>
     </svg>
     ${plantsHTML(plantsOf(d))}
     ${art

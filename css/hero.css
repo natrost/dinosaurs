@@ -38,7 +38,7 @@ html:has(.club) { background: #ebebe1; }
 }
 .club-word text { fill: var(--tint); font: 900 64px var(--label); }
 .club-word-spin { transform-box: view-box; transform-origin: 50% 50%; animation: club-word-orbit 70s linear infinite; }
-@keyframes club-word-orbit { to { transform: rotate(360deg); } }
+@keyframes club-word-orbit { to { transform: rotate(-360deg); } }
 @media (prefers-reduced-motion: reduce) { .club-word-spin { animation: none; } }
 /* Natural foreground foliage frames the animal; stems and plant bases continue beyond the viewport. */
 .club-art > .club-plant.is-painted {
